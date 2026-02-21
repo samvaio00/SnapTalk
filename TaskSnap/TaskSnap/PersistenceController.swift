@@ -89,6 +89,7 @@ class PersistenceController: ObservableObject {
     
     // MARK: - Setup
     
+    @MainActor
     private func setupStoreDescription() {
         guard let description = container.persistentStoreDescriptions.first else { return }
         

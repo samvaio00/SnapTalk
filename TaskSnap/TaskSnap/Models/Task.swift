@@ -90,11 +90,13 @@ extension TaskEntity {
         }
     }
     
+    @MainActor
     var beforeImage: UIImage? {
         guard let path = beforeImagePath else { return nil }
         return ImageStorage.shared.loadImage(from: path)
     }
     
+    @MainActor
     var afterImage: UIImage? {
         guard let path = afterImagePath else { return nil }
         return ImageStorage.shared.loadImage(from: path)
@@ -130,11 +132,15 @@ extension TaskEntity {
     }
     
     func scheduleReminder() {
-        NotificationManager.shared.scheduleTaskReminder(for: self)
+        Task { @MainActor in
+            NotificationManager.shared.scheduleTaskReminder(for: self)
+        }
     }
     
     func cancelReminder() {
-        NotificationManager.shared.cancelTaskReminder(for: self)
+        Task { @MainActor in
+            NotificationManager.shared.cancelTaskReminder(for: self)
+        }
     }
 }
 

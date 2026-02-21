@@ -66,7 +66,9 @@ class AchievementToastManager: ObservableObject {
         }
         
         // Play haptic feedback
-        Haptics.shared.achievementUnlocked()
+        Task { @MainActor in
+            Haptics.shared.achievementUnlocked()
+        }
         
         // Auto-dismiss after 4 seconds
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
