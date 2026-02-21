@@ -2,6 +2,7 @@ import CoreData
 import Foundation
 import CloudKit
 
+@MainActor
 class PersistenceController: ObservableObject {
     static let shared = PersistenceController()
 
@@ -89,7 +90,6 @@ class PersistenceController: ObservableObject {
     
     // MARK: - Setup
     
-    @MainActor
     private func setupStoreDescription() {
         guard let description = container.persistentStoreDescriptions.first else { return }
         
