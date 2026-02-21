@@ -30,7 +30,7 @@
     </entity>
     <entity name="SharedSpaceEntity" representedClassName="SharedSpaceEntity" syncable="YES" codeGenerationType="class">
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="name" attributeType="String"/>
+        <attribute name="name" attributeType="String" defaultValueString="My Space"/>
         <attribute name="emoji" optional="YES" attributeType="String" defaultValueString="🏠"/>
         <attribute name="color" optional="YES" attributeType="String" defaultValueString="blue"/>
         <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
