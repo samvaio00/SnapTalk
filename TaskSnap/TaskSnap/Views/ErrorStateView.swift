@@ -14,7 +14,7 @@ struct ErrorStateView: View {
     var onRetry: (() -> Void)?
     var onContactSupport: (() -> Void)?
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isAnimating = false
     @State private var iconScale: CGFloat = 1.0
     
@@ -92,7 +92,7 @@ struct ErrorStateView: View {
                         .font(.subheadline)
                         .foregroundColor(.accentColor)
                 }
-                .buttonStyle(PressableButtonStyle(scale: 0.98))
+                .buttonStyle(SimplePressableButtonStyle(scale: 0.98))
                 .accessibilityLabel("Contact support for help with: \(title)")
             }
         }
@@ -112,7 +112,7 @@ struct EmptyStateView: View {
     var showButton: Bool = true
     var onAction: (() -> Void)?
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var floatOffset: CGFloat = 0
     @State private var pulseScale: CGFloat = 1.0
     
@@ -208,7 +208,7 @@ struct NetworkErrorView: View {
     var onOfflineMode: (() -> Void)?
     
     @StateObject private var viewModel = NetworkErrorViewModel()
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isAnimating = false
     
     var body: some View {
@@ -292,7 +292,7 @@ struct NetworkErrorView: View {
                         .foregroundColor(.secondary)
                         .padding(.vertical, 8)
                     }
-                    .buttonStyle(PressableButtonStyle(scale: 0.98))
+                    .buttonStyle(SimplePressableButtonStyle(scale: 0.98))
                 }
             }
             .padding(.horizontal, 40)
@@ -366,7 +366,7 @@ struct GenericErrorBanner: View {
     var onAction: (() -> Void)?
     var actionTitle: String?
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isVisible = false
     @State private var dragOffset: CGFloat = 0
     
@@ -415,12 +415,12 @@ struct GenericErrorBanner: View {
         .gesture(
             DragGesture()
                 .onChanged { value in
-                    if value.translation.y < 0 {
-                        dragOffset = value.translation.y
+                    if value.translation.height < 0 {
+                        dragOffset = value.translation.height
                     }
                 }
                 .onEnded { value in
-                    if value.translation.y < -50 {
+                    if value.translation.height < -50 {
                         dismiss()
                     } else {
                         withAnimation(.spring()) {
@@ -537,7 +537,7 @@ struct NoResultsView: View {
     var searchTerm: String = ""
     var onClearSearch: (() -> Void)?
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isAnimating = false
     
     var body: some View {
@@ -589,7 +589,7 @@ struct NoResultsView: View {
                     .font(.subheadline)
                     .foregroundColor(.accentColor)
                 }
-                .buttonStyle(PressableButtonStyle(scale: 0.98))
+                .buttonStyle(SimplePressableButtonStyle(scale: 0.98))
             }
         }
         .padding()

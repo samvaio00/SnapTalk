@@ -14,6 +14,11 @@ struct TaskDetailView: View {
     @State private var showingFocusTimer = false
     @State private var afterImage: UIImage?
     
+    // For adding before image to existing tasks
+    @State private var showingBeforeImageOptions = false
+    @State private var beforeImage: UIImage?
+    @State private var isPickingBeforeImage = false
+    
     var body: some View {
         NavigationView {
             ScrollView {
@@ -58,10 +63,16 @@ struct TaskDetailView: View {
                 }
             }
             .sheet(isPresented: $showingImagePicker) {
-                CameraImagePicker(image: $afterImage, isPresented: $showingImagePicker)
+                CameraImagePicker(
+                    image: isPickingBeforeImage ? $beforeImage : $afterImage,
+                    isPresented: $showingImagePicker
+                )
             }
             .sheet(isPresented: $showingPhotoLibrary) {
-                PhotoLibraryPicker(image: $afterImage, isPresented: $showingPhotoLibrary)
+                PhotoLibraryPicker(
+                    image: isPickingBeforeImage ? $beforeImage : $afterImage,
+                    isPresented: $showingPhotoLibrary
+                )
             }
             .sheet(isPresented: $showingFocusTimer) {
                 FocusTimerView(
@@ -75,14 +86,29 @@ struct TaskDetailView: View {
             }
             .confirmationDialog("Complete Task", isPresented: $showingCompletionOptions, titleVisibility: .visible) {
                 Button("Take Photo") {
+                    isPickingBeforeImage = false
                     showingImagePicker = true
                 }
                 Button("Choose from Library") {
+                    isPickingBeforeImage = false
                     showingPhotoLibrary = true
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Take an after photo to celebrate your accomplishment!")
+            }
+            .confirmationDialog("Add Before Photo", isPresented: $showingBeforeImageOptions, titleVisibility: .visible) {
+                Button("Take Photo") {
+                    isPickingBeforeImage = true
+                    showingImagePicker = true
+                }
+                Button("Choose from Library") {
+                    isPickingBeforeImage = true
+                    showingPhotoLibrary = true
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Document the current state before you start this task.")
             }
             .alert("Complete Task?", isPresented: $showingCompleteConfirmation) {
                 Button("Cancel", role: .cancel) {}
@@ -103,6 +129,11 @@ struct TaskDetailView: View {
             .onChange(of: afterImage) { _, newImage in
                 if newImage != nil {
                     showingCompleteConfirmation = true
+                }
+            }
+            .onChange(of: beforeImage) { _, newImage in
+                if let image = newImage {
+                    saveBeforeImage(image)
                 }
             }
             .overlay(
@@ -135,16 +166,37 @@ struct TaskDetailView: View {
                         .shadow(radius: 4)
                         .accessibilityLabel("Before photo of task")
                 } else {
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color(task.taskCategory.color).opacity(0.2))
-                        .frame(height: 200)
-                        .overlay(
-                            Image(systemName: task.taskCategory.icon)
-                                .font(.system(size: 60))
-                                .foregroundColor(Color(task.taskCategory.color))
-                                .accessibilityHidden(true)
-                        )
-                        .accessibilityLabel("No before photo available, showing \(task.taskCategory.displayName) category icon")
+                    // No before image - show placeholder with option to add
+                    VStack(spacing: 16) {
+                        RoundedRectangle(cornerRadius: 16)
+                            .fill(Color(task.taskCategory.color).opacity(0.2))
+                            .frame(height: 160)
+                            .overlay(
+                                Image(systemName: task.taskCategory.icon)
+                                    .font(.system(size: 60))
+                                    .foregroundColor(Color(task.taskCategory.color))
+                                    .accessibilityHidden(true)
+                            )
+                        
+                        // Add before photo button
+                        Button {
+                            showingBeforeImageOptions = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "camera.fill")
+                                Text("Add Before Photo")
+                            }
+                            .font(.subheadline)
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 10)
+                            .background(Color.accentColor)
+                            .cornerRadius(20)
+                        }
+                        .accessibilityLabel("Add before photo")
+                        .accessibilityHint("Take or choose a photo to document the task before starting")
+                    }
+                    .accessibilityLabel("No before photo available")
                 }
             }
             
@@ -529,6 +581,28 @@ struct TaskDetailView: View {
         UIAccessibility.post(notification: .announcement, argument: announcement)
         
         dismiss()
+    }
+    
+    private func saveBeforeImage(_ image: UIImage) {
+        Haptics.shared.success()
+        
+        // Save the before image to the task
+        task.beforeImagePath = ImageStorage.shared.saveImage(image)
+        
+        // Save the context
+        do {
+            try task.managedObjectContext?.save()
+            
+            // Announce for VoiceOver
+            let announcement = "Before photo added to task."
+            UIAccessibility.post(notification: .announcement, argument: announcement)
+            
+            // Reset the temporary image
+            beforeImage = nil
+        } catch {
+            print("Error saving before image: \(error)")
+            Haptics.shared.error()
+        }
     }
 }
 

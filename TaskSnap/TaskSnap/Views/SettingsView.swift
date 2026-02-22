@@ -2,6 +2,7 @@ import SwiftUI
 import CloudKit
 import CoreData
 
+@MainActor
 struct SettingsView: View {
     @StateObject private var syncManager = SyncManager.shared
     @StateObject private var themeManager = ThemeManager.shared
@@ -22,111 +23,160 @@ struct SettingsView: View {
     
     var body: some View {
         NavigationView {
-            List {
-                // MARK: - iCloud Sync Section
-                Section {
-                    // iCloud Sync Toggle with AnimatedToggle
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Image(systemName: syncManager.syncStatus.icon)
-                                .font(.title2)
-                                .foregroundColor(Color(syncManager.syncStatus.color))
-                                .accessibilityHidden(true)
-                            
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("iCloud Sync")
-                                    .font(.headline)
-                                
-                                Text(syncStatusDescription)
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                            
-                            Spacer()
-                            
-                            // Use AnimatedToggle for iCloud Sync
-                            AnimatedToggle(
-                                isOn: $syncManager.isSyncEnabled,
-                                size: .regular,
-                                showIcons: true,
-                                onColor: .blue,
-                                hapticEnabled: hapticsEnabled
-                            )
-                            .onChange(of: syncManager.isSyncEnabled) { oldValue, newValue in
-                                if newValue {
-                                    handleEnableSync()
-                                } else {
-                                    showingDisableConfirmation = true
-                                }
-                            }
-                            .accessibilityLabel("iCloud Sync")
-                            .accessibilityHint("Toggle to sync tasks across all your devices")
-                            .accessibilityValue(syncManager.isSyncEnabled ? "Enabled" : "Disabled")
-                        }
-                        
-                        if syncManager.isSyncEnabled,
-                           let lastSync = syncManager.lastSyncDate {
-                            Text("Last synced: \(lastSync.formattedString(style: .medium))")
-                                .font(.caption2)
-                                .foregroundColor(.secondary)
-                                .accessibilityLabel("Last synced \(lastSync.formattedString(style: .medium))")
-                        }
-                    }
-                    .padding(.vertical, 4)
-                    .accessibilityElement(children: .contain)
+            settingsList
+        }
+    }
+    
+    private var settingsList: some View {
+        List {
+            iCloudSyncSection
+            backupSection
+            themesSection
+            notificationsSection
+            animationsSection
+            accessibilitySection
+            aboutSection
+        }
+        .navigationTitle("Settings")
+        .alert("iCloud Required", isPresented: $showingICloudAlert) {
+            Button("OK", role: .cancel) {
+                syncManager.isSyncEnabled = false
+            }
+        } message: {
+            Text("Please sign in to iCloud in your device settings to enable sync.")
+        }
+        .alert("Sync Your Existing Data?", isPresented: $showingMigrationAlert) {
+            Button("Not Now", role: .cancel) {
+                // Just enable sync for future data
+            }
+            Button("Sync Now") {
+                triggerMigration()
+            }
+        } message: {
+            Text("Would you like to sync your existing tasks to iCloud now? This may take a moment.")
+        }
+        .alert("Disable iCloud Sync?", isPresented: $showingDisableConfirmation) {
+            Button("Keep Enabled", role: .cancel) {}
+            Button("Disable", role: .destructive) {
+                syncManager.disableSync()
+            }
+            .pressableButton(type: .destructive, hapticEnabled: hapticsEnabled)
+        } message: {
+            Text("Your data will remain on this device but won't sync with iCloud anymore.")
+        }
+    }
+    
+    @ViewBuilder
+    private var iCloudSyncSection: some View {
+        Section {
+            iCloudSyncContent
+        } header: {
+            Text("Cloud & Sync")
+                .accessibilityAddTraits(.isHeader)
+        } footer: {
+            Text("Enable iCloud Sync to access your tasks across all your devices. Your data is securely stored in your iCloud account.")
+        }
+        
+        if !syncManager.canEnableSync {
+            iCloudNotAvailableSection
+        }
+    }
+    
+    @ViewBuilder
+    private var iCloudSyncContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Image(systemName: syncManager.syncStatus.icon)
+                    .font(.title2)
+                    .foregroundColor(Color(syncManager.syncStatus.color))
+                    .accessibilityHidden(true)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("iCloud Sync")
+                        .font(.headline)
                     
-                    // Manual Sync Button with PressableButtonStyle
-                    if syncManager.isSyncEnabled {
-                        Button {
-                            syncManager.triggerManualSync()
-                            if hapticsEnabled {
-                                Haptics.shared.buttonTap()
-                            }
-                        } label: {
-                            HStack {
-                                Image(systemName: "arrow.clockwise")
-                                    .accessibilityHidden(true)
-                                Text("Sync Now")
-                            }
-                        }
-                        .disabled(syncManager.syncStatus == .syncing)
-                        .pressableButton(type: .secondary, hapticEnabled: hapticsEnabled)
-                        .accessibilityLabel("Sync Now")
-                        .accessibilityHint("Manually trigger synchronization with iCloud")
-                        .accessibilityValue(syncManager.syncStatus == .syncing ? "Syncing in progress" : "Ready to sync")
-                    }
-                } header: {
-                    Text("Cloud & Sync")
-                        .accessibilityAddTraits(.isHeader)
-                } footer: {
-                    Text("Enable iCloud Sync to access your tasks across all your devices. Your data is securely stored in your iCloud account.")
+                    Text(syncStatusDescription)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
                 }
                 
-                // MARK: - iCloud Account Status
-                if !syncManager.canEnableSync {
-                    Section {
-                        HStack {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(.orange)
-                                .accessibilityHidden(true)
-                            
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("iCloud Not Available")
-                                    .font(.subheadline)
-                                    .fontWeight(.medium)
-                                
-                                Text(syncManager.iCloudStatusDescription)
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                        .padding(.vertical, 4)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityLabel("iCloud Not Available: \(syncManager.iCloudStatusDescription)")
+                Spacer()
+                
+                AnimatedToggle(
+                    isOn: $syncManager.isSyncEnabled,
+                    size: .regular,
+                    showIcons: true,
+                    onColor: .blue,
+                    hapticEnabled: hapticsEnabled
+                )
+                .onChange(of: syncManager.isSyncEnabled) { oldValue, newValue in
+                    if newValue {
+                        handleEnableSync()
+                    } else {
+                        showingDisableConfirmation = true
                     }
                 }
+                .accessibilityLabel("iCloud Sync")
+                .accessibilityHint("Toggle to sync tasks across all your devices")
+                .accessibilityValue(syncManager.isSyncEnabled ? "Enabled" : "Disabled")
+            }
+            
+            if syncManager.isSyncEnabled,
+               let lastSync = syncManager.lastSyncDate {
+                Text("Last synced: \(lastSync.formattedString(style: .medium))")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                    .accessibilityLabel("Last synced \(lastSync.formattedString(style: .medium))")
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .contain)
+        
+        if syncManager.isSyncEnabled {
+            Button {
+                syncManager.triggerManualSync()
+                if hapticsEnabled {
+                    Haptics.shared.buttonTap()
+                }
+            } label: {
+                HStack {
+                    Image(systemName: "arrow.clockwise")
+                        .accessibilityHidden(true)
+                    Text("Sync Now")
+                }
+            }
+            .disabled(syncManager.syncStatus == .syncing)
+            .pressableButton(type: .secondary, hapticEnabled: hapticsEnabled)
+            .accessibilityLabel("Sync Now")
+            .accessibilityHint("Manually trigger synchronization with iCloud")
+            .accessibilityValue(syncManager.syncStatus == .syncing ? "Syncing in progress" : "Ready to sync")
+        }
+    }
+    
+    private var iCloudNotAvailableSection: some View {
+        Section {
+            HStack {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundColor(.orange)
+                    .accessibilityHidden(true)
                 
-                // MARK: - Notifications Section
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("iCloud Not Available")
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                    
+                    Text(syncManager.iCloudStatusDescription)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            }
+            .padding(.vertical, 4)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("iCloud Not Available: \(syncManager.iCloudStatusDescription)")
+        }
+    }
+    
+    private var notificationsSection: some View {
                 Section {
                     SettingsToggleRow(
                         icon: "bell.badge.fill",
@@ -138,7 +188,7 @@ struct SettingsView: View {
                         hapticEnabled: hapticsEnabled,
                         onToggle: { isOn in
                             if isOn {
-                                NotificationManager.shared.requestAuthorization()
+                                NotificationManager.shared.requestAuthorization { _ in }
                             }
                         }
                     )
@@ -172,8 +222,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Manage notification preferences for TaskSnap.")
                 }
-                
-                // MARK: - Animation & Haptics Section
+    }
+    
+    private var animationsSection: some View {
                 Section {
                     SettingsToggleRow(
                         icon: "hand.tap.fill",
@@ -207,8 +258,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Adjust animation and feedback settings to match your preferences.")
                 }
-                
-                // MARK: - Backup & Restore Section
+    }
+    
+    private var backupSection: some View {
                 Section {
                     NavigationLink(destination: BackupRestoreView()) {
                         HStack {
@@ -243,8 +295,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Create backups to protect your data and restore from previous backups if needed.")
                 }
-                
-                // MARK: - Themes Section
+    }
+    
+    private var themesSection: some View {
                 Section {
                     NavigationLink(destination: ThemePickerView()) {
                         HStack {
@@ -300,8 +353,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Unlock more themes by completing tasks and building streaks")
                 }
-                
-                // MARK: - Accessibility Section
+    }
+    
+    private var accessibilitySection: some View {
                 Section {
                     // Reduce Motion Toggle
                     VStack(alignment: .leading, spacing: 4) {
@@ -333,9 +387,6 @@ struct SettingsView: View {
                             }
                         }
                         .tint(.accentColor)
-                        .onChange(of: accessibilitySettings.reduceMotion) { _, _ in
-                            accessibilitySettings.reduceMotionOverridden = true
-                        }
                         
                         if accessibilitySettings.reduceMotionOverridden {
                             Button {
@@ -407,8 +458,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("These settings help make TaskSnap more accessible. Reduce Motion respects your system setting by default but can be customized.")
                 }
-                
-                // MARK: - About Section
+    }
+    
+    private var aboutSection: some View {
                 Section {
                     HStack {
                         Text("Version")
@@ -450,39 +502,6 @@ struct SettingsView: View {
                     Text("About")
                         .accessibilityAddTraits(.isHeader)
                 }
-            }
-            .navigationTitle("Settings")
-            .alert("iCloud Required", isPresented: $showingICloudAlert) {
-                Button("OK", role: .cancel) {
-                    syncManager.isSyncEnabled = false
-                }
-            } message: {
-                Text("Please sign in to iCloud in your device settings to enable sync.")
-            }
-            .alert("Sync Your Existing Data?", isPresented: $showingMigrationAlert) {
-                Button("Not Now", role: .cancel) {
-                    // Just enable sync for future data
-                }
-                Button("Sync Now") {
-                    triggerMigration()
-                }
-            } message: {
-                Text("Would you like to sync your existing tasks to iCloud?")
-            }
-            .alert("Disable iCloud Sync?", isPresented: $showingDisableConfirmation) {
-                Button("Cancel", role: .cancel) {
-                    syncManager.isSyncEnabled = true
-                }
-                .pressableButton(type: .secondary, hapticEnabled: hapticsEnabled)
-                
-                Button("Disable", role: .destructive) {
-                    syncManager.disableSync()
-                }
-                .pressableButton(type: .destructive, hapticEnabled: hapticsEnabled)
-            } message: {
-                Text("Your data will remain on this device but won't sync with iCloud anymore.")
-            }
-        }
     }
     
     // MARK: - Helpers

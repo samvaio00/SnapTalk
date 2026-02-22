@@ -631,10 +631,12 @@ struct MemberManagementView: View {
             List {
                 Section("Members") {
                     ForEach(space.members) { member in
+                        let isCurrentUser = member.userId == shareManager.currentUserId
+                        let canManage = shareManager.canManageMembers(spaceId: space.id) && !isCurrentUser
                         MemberManagementRow(
                             member: member,
-                            isCurrentUser: member.userId == shareManager.currentUserId,
-                            canManage: shareManager.canManageMembers(spaceId: space.id) && member.userId != shareManager.currentUserId
+                            isCurrentUser: isCurrentUser,
+                            canManage: canManage
                         )
                         .contentShape(Rectangle())
                         .onTapGesture {

@@ -1,5 +1,6 @@
 import Foundation
 import AVFoundation
+import SwiftUI
 import AudioToolbox
 
 // MARK: - Sound Effect Manager

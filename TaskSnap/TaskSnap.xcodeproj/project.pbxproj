@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D98062D2F4AC2B800E89872 /* AppAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98062C2F4AC2B800E89872 /* AppAnimation.swift */; };
+		7D98062F2F4AC2BB00E89872 /* AnimationOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98062E2F4AC2BB00E89872 /* AnimationOverlayView.swift */; };
+		7D9806312F4AC8BE00E89872 /* AnimationLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9806302F4AC8BE00E89872 /* AnimationLog.swift */; };
 		AA0000000000000000000001 /* TaskSnapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000001 /* TaskSnapApp.swift */; };
 		AA0000000000000000000002 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000002 /* PersistenceController.swift */; };
 		AA0000000000000000000003 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000003 /* Task.swift */; };
@@ -21,7 +24,6 @@
 		AA000000000000000000000C /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000000C /* CaptureView.swift */; };
 		AA000000000000000000000D /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000000D /* TaskDetailView.swift */; };
 		AA000000000000000000000E /* VictoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000000E /* VictoryView.swift */; };
-		AA0000000000000000000065 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000066 /* OnboardingView.swift */; };
 		AA000000000000000000000F /* AchievementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100000000000000000000F /* AchievementView.swift */; };
 		AA0000000000000000000010 /* StreakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000010 /* StreakView.swift */; };
 		AA0000000000000000000011 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000011 /* ConfettiView.swift */; };
@@ -45,8 +47,10 @@
 		AA0000000000000000000059 /* FocusTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000060 /* FocusTimerView.swift */; };
 		AA0000000000000000000062 /* TaskLimitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000061 /* TaskLimitManager.swift */; };
 		AA0000000000000000000063 /* DoneTodayGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000064 /* DoneTodayGalleryView.swift */; };
+		AA0000000000000000000065 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000066 /* OnboardingView.swift */; };
 		AA0000000000000000000071 /* A_SharedAchievementUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000072 /* A_SharedAchievementUI.swift */; };
 		AA0000000000000000000073 /* A_AchievementNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000074 /* A_AchievementNotification.swift */; };
+		AA0000000000000000000S01 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000S01 /* SettingsView.swift */; };
 		AA000000000000000000B000 /* LaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B100 /* LaunchScreen.swift */; };
 		AA000000000000000000B001 /* AnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B101 /* AnimationView.swift */; };
 		AA000000000000000000B002 /* AnimationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B102 /* AnimationSettingsView.swift */; };
@@ -80,6 +84,15 @@
 		AA000000000000000000B01E /* AnalyticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B11E /* AnalyticsViewModel.swift */; };
 		AA000000000000000000B01F /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B11F /* FocusSession.swift */; };
 		AA000000000000000000B020 /* CelebrationTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B120 /* CelebrationTheme.swift */; };
+		AA000000000000000000B122 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B121 /* LaunchScreen.storyboard */; };
+		ED80EF8FCF1D92081E6D43E7 /* badge_unlock.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 5DB9496A94AABEA1AC40CE4A /* badge_unlock.mp4 */; };
+		552F2451D26F1291377F7A58 /* capture_success.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 12705D7D88FD4C90E3CD250C /* capture_success.mp4 */; };
+		AE5D8023987FFB982C3A9C1D /* daily_goal_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CA34630DD2EF85BA478B64D5 /* daily_goal_complete.mp4 */; };
+		B11D0860AA34FE4177C09DDE /* focus_start.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 1454D723B7F17F5CC3E3B626 /* focus_start.mp4 */; };
+		53777F4195D6AD48C6A4AD48 /* organize_task_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 71498ACB99080E57996A94D7 /* organize_task_complete.mp4 */; };
+		4C5968ADC6FB807B70F43288 /* streak_break.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 9F513B4D34126355C70375D4 /* streak_break.mp4 */; };
+		5E8A1E38F16DA1F4F22B5411 /* streak_grow.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 922CAAAD1FD7FFF37898BD0B /* streak_grow.mp4 */; };
+		E72667BA41ECF750EDD4D0E5 /* task_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 764C26E1BFB75BE945355357 /* task_complete.mp4 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -107,49 +120,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		AA1000000000000000000001 /* TaskSnapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSnapApp.swift; sourceTree = "<group>"; };
-		AA1000000000000000000002 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
-		AA1000000000000000000003 /* Task.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
-		AA1000000000000000000004 /* StreakManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakManager.swift; sourceTree = "<group>"; };
-		AA1000000000000000000005 /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
-		AA1000000000000000000006 /* ImageClassificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageClassificationService.swift; sourceTree = "<group>"; };
-		AA1000000000000000000007 /* TaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskViewModel.swift; sourceTree = "<group>"; };
-		AA1000000000000000000008 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
-		AA1000000000000000000009 /* GamificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamificationViewModel.swift; sourceTree = "<group>"; };
-		AA100000000000000000000A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AA100000000000000000000B /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
-		AA100000000000000000000C /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
-		AA100000000000000000000D /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
-		AA100000000000000000000E /* VictoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VictoryView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000066 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		AA100000000000000000000F /* AchievementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000010 /* StreakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000011 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000012 /* UrgencyGlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrgencyGlow.swift; sourceTree = "<group>"; };
-		AA1000000000000000000013 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
-		AA1000000000000000000014 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
-		AA1000000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AA1000000000000000000017 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
-		AA1000000000000000000018 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
-		AA1000000000000000000019 /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
-		AA100000000000000000001A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		AA100000000000000000001B /* Combine.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Combine.framework; path = System/Library/Frameworks/Combine.framework; sourceTree = SDKROOT; };
-		AA100000000000000000001C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		AA100000000000000000001D /* TaskSnapWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSnapWidgets.swift; sourceTree = "<group>"; };
-		AA100000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AA100000000000000000001F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AA1000000000000000000020 /* TaskSnap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskSnap.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA1000000000000000000050 /* TaskSnap.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = TaskSnap.xcdatamodel; sourceTree = "<group>"; };
-		AA1000000000000000000056 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
-		AA1000000000000000000058 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000060 /* FocusTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000061 /* TaskLimitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskLimitManager.swift; sourceTree = "<group>"; };
-		AA1000000000000000000064 /* DoneTodayGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoneTodayGalleryView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000068 /* AA_AchievementToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AA_AchievementToastView.swift; sourceTree = "<group>"; };
-		AA1000000000000000000070 /* AA_AchievementNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AA_AchievementNotificationManager.swift; sourceTree = "<group>"; };
-		AA1000000000000000000072 /* A_SharedAchievementUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A_SharedAchievementUI.swift; sourceTree = "<group>"; };
-		AA1000000000000000000074 /* A_AchievementNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A_AchievementNotification.swift; sourceTree = "<group>"; };
-		AA2000000000000000000001 /* TaskSnapWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TaskSnapWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D98062C2F4AC2B800E89872 /* AppAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAnimation.swift; sourceTree = "<group>"; };
+		7D98062E2F4AC2BB00E89872 /* AnimationOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationOverlayView.swift; sourceTree = "<group>"; };
+		7D9806302F4AC8BE00E89872 /* AnimationLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationLog.swift; sourceTree = "<group>"; };
 		AA000000000000000000B100 /* LaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreen.swift; sourceTree = "<group>"; };
 		AA000000000000000000B101 /* AnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationView.swift; sourceTree = "<group>"; };
 		AA000000000000000000B102 /* AnimationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationSettingsView.swift; sourceTree = "<group>"; };
@@ -183,6 +156,58 @@
 		AA000000000000000000B11E /* AnalyticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsViewModel.swift; sourceTree = "<group>"; };
 		AA000000000000000000B11F /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
 		AA000000000000000000B120 /* CelebrationTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationTheme.swift; sourceTree = "<group>"; };
+		AA000000000000000000B121 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		AA1000000000000000000001 /* TaskSnapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSnapApp.swift; sourceTree = "<group>"; };
+		AA1000000000000000000002 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		AA1000000000000000000003 /* Task.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Task.swift; sourceTree = "<group>"; };
+		AA1000000000000000000004 /* StreakManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakManager.swift; sourceTree = "<group>"; };
+		AA1000000000000000000005 /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
+		AA1000000000000000000006 /* ImageClassificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageClassificationService.swift; sourceTree = "<group>"; };
+		AA1000000000000000000007 /* TaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000008 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
+		AA1000000000000000000009 /* GamificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamificationViewModel.swift; sourceTree = "<group>"; };
+		AA100000000000000000000A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA100000000000000000000B /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		AA100000000000000000000C /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
+		AA100000000000000000000D /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
+		AA100000000000000000000E /* VictoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VictoryView.swift; sourceTree = "<group>"; };
+		AA100000000000000000000F /* AchievementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000010 /* StreakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000011 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000012 /* UrgencyGlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrgencyGlow.swift; sourceTree = "<group>"; };
+		AA1000000000000000000013 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		AA1000000000000000000014 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		AA1000000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA1000000000000000000017 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		AA1000000000000000000018 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
+		AA1000000000000000000019 /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
+		AA100000000000000000001A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		AA100000000000000000001B /* Combine.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Combine.framework; path = System/Library/Frameworks/Combine.framework; sourceTree = SDKROOT; };
+		AA100000000000000000001C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		AA100000000000000000001D /* TaskSnapWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSnapWidgets.swift; sourceTree = "<group>"; };
+		AA100000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA100000000000000000001F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA1000000000000000000020 /* TaskSnap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskSnap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA1000000000000000000050 /* TaskSnap.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = TaskSnap.xcdatamodel; sourceTree = "<group>"; };
+		AA1000000000000000000056 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		AA1000000000000000000058 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000060 /* FocusTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000061 /* TaskLimitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskLimitManager.swift; sourceTree = "<group>"; };
+		AA1000000000000000000064 /* DoneTodayGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoneTodayGalleryView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000066 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		AA1000000000000000000070 /* AA_AchievementNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AA_AchievementNotificationManager.swift; sourceTree = "<group>"; };
+		AA1000000000000000000072 /* A_SharedAchievementUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A_SharedAchievementUI.swift; sourceTree = "<group>"; };
+		AA1000000000000000000074 /* A_AchievementNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A_AchievementNotification.swift; sourceTree = "<group>"; };
+		AA1000000000000000000S01 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		AA2000000000000000000001 /* TaskSnapWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TaskSnapWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5DB9496A94AABEA1AC40CE4A /* badge_unlock.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = badge_unlock.mp4; sourceTree = "<group>"; };
+		12705D7D88FD4C90E3CD250C /* capture_success.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = capture_success.mp4; sourceTree = "<group>"; };
+		CA34630DD2EF85BA478B64D5 /* daily_goal_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = daily_goal_complete.mp4; sourceTree = "<group>"; };
+		1454D723B7F17F5CC3E3B626 /* focus_start.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = focus_start.mp4; sourceTree = "<group>"; };
+		71498ACB99080E57996A94D7 /* organize_task_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = organize_task_complete.mp4; sourceTree = "<group>"; };
+		9F513B4D34126355C70375D4 /* streak_break.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = streak_break.mp4; sourceTree = "<group>"; };
+		922CAAAD1FD7FFF37898BD0B /* streak_grow.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = streak_grow.mp4; sourceTree = "<group>"; };
+		764C26E1BFB75BE945355357 /* task_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = task_complete.mp4; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -236,6 +261,8 @@
 				AA5000000000000000000009 /* Views */,
 				AA500000000000000000000A /* Utils */,
 				AA1000000000000000000015 /* Assets.xcassets */,
+				AA000000000000000000B121 /* LaunchScreen.storyboard */,
+				AA000000000000000000B123 /* Resources */,
 				AA100000000000000000001F /* Info.plist */,
 			);
 			path = TaskSnap;
@@ -303,6 +330,9 @@
 				AA000000000000000000B118 /* SyncManager.swift */,
 				AA000000000000000000B111 /* TaskSuggestionService.swift */,
 				AA000000000000000000B116 /* ThemeManager.swift */,
+				7D98062C2F4AC2B800E89872 /* AppAnimation.swift */,
+				7D98062E2F4AC2BB00E89872 /* AnimationOverlayView.swift */,
+				7D9806302F4AC8BE00E89872 /* AnimationLog.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -333,6 +363,7 @@
 				AA1000000000000000000011 /* ConfettiView.swift */,
 				AA100000000000000000000A /* ContentView.swift */,
 				AA100000000000000000000B /* DashboardView.swift */,
+				AA1000000000000000000S01 /* SettingsView.swift */,
 				AA1000000000000000000064 /* DoneTodayGalleryView.swift */,
 				AA000000000000000000B10C /* ErrorStateView.swift */,
 				AA1000000000000000000060 /* FocusTimerView.swift */,
@@ -363,6 +394,29 @@
 				AA000000000000000000B119 /* PressableButton.swift */,
 			);
 			path = Utils;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000B123 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000B124 /* Animations */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000B124 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				5DB9496A94AABEA1AC40CE4A /* badge_unlock.mp4 */,
+				12705D7D88FD4C90E3CD250C /* capture_success.mp4 */,
+				CA34630DD2EF85BA478B64D5 /* daily_goal_complete.mp4 */,
+				1454D723B7F17F5CC3E3B626 /* focus_start.mp4 */,
+				71498ACB99080E57996A94D7 /* organize_task_complete.mp4 */,
+				9F513B4D34126355C70375D4 /* streak_break.mp4 */,
+				922CAAAD1FD7FFF37898BD0B /* streak_grow.mp4 */,
+				764C26E1BFB75BE945355357 /* task_complete.mp4 */,
+			);
+			path = Animations;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -446,7 +500,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0000000000000000000015 /* Assets.xcassets in Resources */,
+								ED80EF8FCF1D92081E6D43E7 /* badge_unlock.mp4 in Resources */,
+				552F2451D26F1291377F7A58 /* capture_success.mp4 in Resources */,
+				AE5D8023987FFB982C3A9C1D /* daily_goal_complete.mp4 in Resources */,
+				B11D0860AA34FE4177C09DDE /* focus_start.mp4 in Resources */,
+				53777F4195D6AD48C6A4AD48 /* organize_task_complete.mp4 in Resources */,
+				4C5968ADC6FB807B70F43288 /* streak_break.mp4 in Resources */,
+				5E8A1E38F16DA1F4F22B5411 /* streak_grow.mp4 in Resources */,
+				E72667BA41ECF750EDD4D0E5 /* task_complete.mp4 in Resources */,
+AA0000000000000000000015 /* Assets.xcassets in Resources */,
+				AA000000000000000000B122 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -478,10 +541,13 @@
 				AA0000000000000000000009 /* GamificationViewModel.swift in Sources */,
 				AA000000000000000000000A /* ContentView.swift in Sources */,
 				AA000000000000000000000B /* DashboardView.swift in Sources */,
+				AA0000000000000000000S01 /* SettingsView.swift in Sources */,
 				AA000000000000000000000C /* CaptureView.swift in Sources */,
 				AA000000000000000000000D /* TaskDetailView.swift in Sources */,
 				AA000000000000000000000E /* VictoryView.swift in Sources */,
+				7D98062F2F4AC2BB00E89872 /* AnimationOverlayView.swift in Sources */,
 				AA0000000000000000000065 /* OnboardingView.swift in Sources */,
+				7D9806312F4AC8BE00E89872 /* AnimationLog.swift in Sources */,
 				AA0000000000000000000063 /* DoneTodayGalleryView.swift in Sources */,
 				AA000000000000000000000F /* AchievementView.swift in Sources */,
 				AA0000000000000000000010 /* StreakView.swift in Sources */,
@@ -489,7 +555,6 @@
 				AA0000000000000000000012 /* UrgencyGlow.swift in Sources */,
 				AA0000000000000000000057 /* CameraView.swift in Sources */,
 				AA0000000000000000000059 /* FocusTimerView.swift in Sources */,
-
 				AA0000000000000000000013 /* Extensions.swift in Sources */,
 				AA0000000000000000000014 /* Haptics.swift in Sources */,
 				AA000000000000000000B000 /* LaunchScreen.swift in Sources */,
@@ -497,6 +562,7 @@
 				AA000000000000000000B002 /* AnimationSettingsView.swift in Sources */,
 				AA000000000000000000B003 /* PatternInsightsView.swift in Sources */,
 				AA000000000000000000B004 /* SpaceDetailView.swift in Sources */,
+				7D98062D2F4AC2B800E89872 /* AppAnimation.swift in Sources */,
 				AA000000000000000000B005 /* SharedSpacesListView.swift in Sources */,
 				AA000000000000000000B006 /* BackupRestoreView.swift in Sources */,
 				AA000000000000000000B007 /* ClutterScoreView.swift in Sources */,
@@ -688,7 +754,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
@@ -722,7 +788,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;

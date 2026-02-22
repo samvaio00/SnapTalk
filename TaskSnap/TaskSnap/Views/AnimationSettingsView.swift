@@ -1,9 +1,11 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct AnimationSettingsView: View {
     @AppStorage("animationIntensity") private var animationIntensity = "full"
     @AppStorage("hapticIntensity") private var hapticIntensity = "strong"
     @Environment(\.dismiss) private var dismiss
+    @State private var showShare = false
     
     var body: some View {
         List {
@@ -84,12 +86,38 @@ struct AnimationSettingsView: View {
             
             Section {
                 Button("Test Animation") {
-                    AnimationManager.shared.play(.badgeUnlock)
+                    // Play a random animation from all available types
+                    let allAnimations: [TaskSnapAnimation] = [
+                        .captureSuccess,
+                        .taskComplete,
+                        .organizeTaskComplete,
+                        .streakGrow,
+                        .streakBreak,
+                        .badgeUnlock,
+                        .focusStart,
+                        .dailyGoalComplete
+                    ]
+                    let randomAnimation = allAnimations.randomElement()!
+                    AnimationManager.shared.play(randomAnimation)
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
                 .foregroundColor(.accentColor)
             } footer: {
-                Text("Test the current animation settings")
+                Text("Test the current animation settings (random animation)")
+            }
+            
+            Section("Diagnostics") {
+                Button("Share Animation Logs") {
+                    showShare = true
+                }
+                .sheet(isPresented: $showShare) {
+                    AnimationActivityViewController(items: [AnimationLog.shared.exportURL()])
+                }
+
+                Button("Clear Logs") {
+                    AnimationLog.shared.clear()
+                    Haptics.shared.light()
+                }
             }
         }
         .navigationTitle("Animation Settings")
@@ -152,9 +180,44 @@ enum HapticIntensity: String, CaseIterable, Identifiable {
     }
 }
 
+// MARK: - UIKit Share Wrapper
+struct ActivityViewController: UIViewControllerRepresentable {
+    let activityItems: [Any]
+    let applicationActivities: [UIActivity]?
+    let subject: String?
+    
+    init(activityItems: [Any], applicationActivities: [UIActivity]? = nil, subject: String? = nil) {
+        self.activityItems = activityItems
+        self.applicationActivities = applicationActivities
+        self.subject = subject
+    }
+    
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: applicationActivities)
+        if let subject = subject {
+            controller.setValue(subject, forKey: "subject")
+        }
+        return controller
+    }
+    
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+
 // MARK: - Preview
 #Preview {
     NavigationView {
         AnimationSettingsView()
     }
 }
+import UIKit
+
+struct AnimationActivityViewController: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+

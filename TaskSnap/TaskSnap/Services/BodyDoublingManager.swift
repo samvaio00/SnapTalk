@@ -2,8 +2,10 @@ import Foundation
 import CloudKit
 import Combine
 import UIKit
+import SwiftUI
 
 // MARK: - Body Doubling Manager
+@MainActor
 class BodyDoublingManager: ObservableObject {
     static let shared = BodyDoublingManager()
     
@@ -12,7 +14,7 @@ class BodyDoublingManager: ObservableObject {
     @Published var participants: [SessionParticipant] = []
     @Published var roomStatus: RoomStatus = .available
     @Published var isProFeature = true // This will be checked against subscription
-    
+
     private var heartbeatTimer: Timer?
     private var refreshTimer: Timer?
     private let container = CKContainer.default()
@@ -65,7 +67,10 @@ class BodyDoublingManager: ObservableObject {
             isActive: true
         )
         
-        isInSession = true
+        withAnimation {
+            isInSession = true
+        }
+        AnimationManager.shared.play(.focusStart)
         
         // Save to CloudKit
         saveSessionToCloudKit()
@@ -91,9 +96,11 @@ class BodyDoublingManager: ObservableObject {
         // Mark session as ended in CloudKit
         markSessionEnded()
         
-        isInSession = false
-        currentSession = nil
-        participants = []
+        withAnimation {
+            isInSession = false
+            currentSession = nil
+            participants = []
+        }
         
         Haptics.shared.light()
     }
@@ -180,7 +187,9 @@ class BodyDoublingManager: ObservableObject {
             }
             
             DispatchQueue.main.async {
-                self?.participants = fetchedParticipants
+                withAnimation {
+                    self?.participants = fetchedParticipants
+                }
             }
         }
     }
@@ -262,3 +271,4 @@ extension CKContainer {
         return nil
     }
 }
+

@@ -3,34 +3,44 @@ import SwiftUI
 struct PatternInsightsView: View {
     @StateObject private var patternService = PatternRecognitionService.shared
     @State private var showingDetail: PatternInsight?
+    @Environment(\.dismiss) private var dismiss
     
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                // Header
-                headerSection
-                
-                // Insights List
-                if patternService.isAnalyzing {
-                    analyzingView
-                } else if patternService.insights.isEmpty {
-                    emptyStateView
-                } else {
-                    insightsList
+        NavigationView {
+            ScrollView {
+                VStack(spacing: 20) {
+                    // Header
+                    headerSection
+                    
+                    // Insights List
+                    if patternService.isAnalyzing {
+                        analyzingView
+                    } else if patternService.insights.isEmpty {
+                        emptyStateView
+                    } else {
+                        insightsList
+                    }
+                    
+                    // Refresh Button
+                    refreshSection
                 }
-                
-                // Refresh Button
-                refreshSection
+                .padding(.vertical)
             }
-            .padding(.vertical)
-        }
-        .navigationTitle("AI Insights")
-        .navigationBarTitleDisplayMode(.large)
-        .onAppear {
-            patternService.analyzePatterns()
-        }
-        .sheet(item: $showingDetail) { insight in
-            InsightDetailView(insight: insight)
+            .navigationTitle("AI Insights")
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Done") {
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear {
+                patternService.analyzePatterns()
+            }
+            .sheet(item: $showingDetail) { insight in
+                InsightDetailView(insight: insight)
+            }
         }
     }
     

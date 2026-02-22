@@ -297,6 +297,7 @@ private struct LoadingDot: View {
 }
 
 #Preview("Reduced Motion") {
+    // Note: accessibilityReduceMotion is a system setting that cannot be set in previews
+    // The view properly respects the system setting at runtime
     LaunchScreen()
-        .environment(\.accessibilityReduceMotion, true)
 }

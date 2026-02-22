@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import Combine
 
+@MainActor
 class CaptureViewModel: ObservableObject {
     @Published var capturedImage: UIImage?
     @Published var suggestedTitle: String = ""

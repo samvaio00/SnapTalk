@@ -21,7 +21,7 @@ struct CircularProgressView: View {
     var showPercentage: Bool = true
     var size: CGFloat = 80
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var animatedProgress: Double = 0
     @State private var rotation: Double = 0
     
@@ -88,7 +88,7 @@ struct TaskSnapLoadingIndicator: View {
     var showText: Bool = true
     var size: CGFloat = 60
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isPulsing = false
     @State private var shutterRotation: Double = 0
     @State private var dotCount = 0
@@ -185,7 +185,7 @@ struct SkeletonLoadingView: View {
     var spacing: CGFloat = 8
     var showImagePlaceholder: Bool = true
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = 0
     
     var body: some View {
@@ -237,7 +237,7 @@ struct SkeletonLoadingView: View {
 // MARK: - Skeleton Card
 /// Skeleton placeholder for task cards
 struct SkeletonCard: View {
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = 0
     
     var body: some View {
@@ -304,7 +304,7 @@ struct LinearProgressBar: View {
     var segmentCount: Int = 4
     var backgroundColor: Color = Color(.systemFill)
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var animatedProgress: Double = 0
     
     var body: some View {
@@ -314,27 +314,8 @@ struct LinearProgressBar: View {
                 RoundedRectangle(cornerRadius: height / 2)
                     .fill(backgroundColor)
                 
-                // Segments
-                if showSegments {
-                    HStack(spacing: 2) {
-                        ForEach(0..<segmentCount, id: \.self) { index in
-                            let segmentProgress = Double(index) / Double(segmentCount)
-                            let isFilled = animatedProgress >= segmentProgress + (1.0 / Double(segmentCount))
-                            
-                            RoundedRectangle(cornerRadius: (height - 4) / 2)
-                                .fill(isFilled ? gradient : Color.clear)
-                                .frame(maxWidth: .infinity)
-                                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: isFilled)
-                        }
-                    }
-                    .padding(2)
-                } else {
-                    // Continuous fill
-                    RoundedRectangle(cornerRadius: height / 2)
-                        .fill(gradient)
-                        .frame(width: geometry.size.width * animatedProgress, height: height)
-                        .animation(reduceMotion ? .easeInOut(duration: 0.3) : .spring(response: 0.6, dampingFraction: 0.8), value: animatedProgress)
-                }
+                // Segments or continuous fill
+                progressContent(in: geometry)
             }
         }
         .frame(height: height)
@@ -347,6 +328,53 @@ struct LinearProgressBar: View {
         .onChange(of: progress) { _ in
             animateProgress()
         }
+    }
+    
+    @ViewBuilder
+    private func progressContent(in geometry: GeometryProxy) -> some View {
+        if showSegments {
+            segmentsView
+        } else {
+            continuousFillView(in: geometry)
+        }
+    }
+    
+    private var segmentsView: some View {
+        HStack(spacing: 2) {
+            ForEach(0..<segmentCount, id: \.self) { index in
+                segmentView(for: index)
+            }
+        }
+        .padding(2)
+    }
+    
+    private func segmentView(for index: Int) -> some View {
+        let segmentProgress = Double(index) / Double(segmentCount)
+        let segmentThreshold = segmentProgress + (1.0 / Double(segmentCount))
+        let isFilled = animatedProgress >= segmentThreshold
+        
+        return Group {
+            if isFilled {
+                RoundedRectangle(cornerRadius: (height - 4) / 2)
+                    .fill(gradient)
+            } else {
+                RoundedRectangle(cornerRadius: (height - 4) / 2)
+                    .fill(Color.clear)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .animation(.spring(response: 0.4, dampingFraction: 0.7), value: isFilled)
+    }
+    
+    private func continuousFillView(in geometry: GeometryProxy) -> some View {
+        let animation: Animation = reduceMotion 
+            ? .easeInOut(duration: 0.3) 
+            : .spring(response: 0.6, dampingFraction: 0.8)
+        
+        return RoundedRectangle(cornerRadius: height / 2)
+            .fill(gradient)
+            .frame(width: geometry.size.width * animatedProgress, height: height)
+            .animation(animation, value: animatedProgress)
     }
     
     private var gradient: LinearGradient {
@@ -375,7 +403,7 @@ struct MultiStepProgressBar: View {
     let steps: [String]
     let currentStep: Int
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     
     var body: some View {
         VStack(spacing: 8) {
@@ -456,7 +484,7 @@ struct UploadProgressView: View {
     let fileSize: String?
     var onCancel: (() -> Void)?
     
-    @Environment(\.reduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     
     var body: some View {
         VStack(spacing: 12) {
@@ -511,9 +539,9 @@ struct UploadProgressView: View {
     }
 }
 
-// MARK: - Pressable Button Style
+// MARK: - Simple Pressable Button Style
 /// Button style with press animation for retry buttons
-struct PressableButtonStyle: ButtonStyle {
+struct SimplePressableButtonStyle: ButtonStyle {
     var scale: CGFloat = 0.95
     var opacity: Double = 0.9
     

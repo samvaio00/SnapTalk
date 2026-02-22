@@ -146,7 +146,14 @@ struct AchievementView: View {
             }
             .padding(.horizontal)
             
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], spacing: 12) {
+            // Use fixed number of columns for consistent sizing
+            let columns = [
+                GridItem(.flexible(), spacing: 12),
+                GridItem(.flexible(), spacing: 12),
+                GridItem(.flexible(), spacing: 12)
+            ]
+            
+            LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(achievements) { achievement in
                     AchievementCard(achievement: achievement)
                         .onTapGesture {
@@ -211,10 +218,10 @@ struct AchievementCard: View {
             ZStack {
                 Circle()
                     .fill(achievement.isUnlocked ? Color(achievement.color).opacity(0.2) : Color(.tertiarySystemBackground))
-                    .frame(width: 60, height: 60)
+                    .frame(width: 56, height: 56)
                 
                 Image(systemName: achievement.icon)
-                    .font(.system(size: 28))
+                    .font(.system(size: 26))
                     .foregroundColor(achievement.isUnlocked ? Color(achievement.color) : .secondary)
                 
                 if achievement.isUnlocked {
@@ -223,12 +230,12 @@ struct AchievementCard: View {
                         .foregroundColor(Color("doneColor"))
                         .background(Color.white)
                         .clipShape(Circle())
-                        .offset(x: 18, y: 18)
+                        .offset(x: 16, y: 16)
                 } else {
                     Image(systemName: "lock.fill")
                         .font(.caption2)
                         .foregroundColor(.secondary)
-                        .offset(x: 18, y: 18)
+                        .offset(x: 16, y: 16)
                 }
             }
             
@@ -238,20 +245,24 @@ struct AchievementCard: View {
                 .multilineTextAlignment(.center)
                 .foregroundColor(achievement.isUnlocked ? .primary : .secondary)
                 .lineLimit(2)
-                .frame(height: 36)
+                .frame(height: 32)
             
             if !achievement.isUnlocked && achievement.progress > 0 {
                 ProgressView(value: achievement.progress)
                     .progressViewStyle(LinearProgressViewStyle(tint: Color(achievement.color)))
-                    .frame(height: 4)
+                    .frame(height: 3)
                     
                 Text("\(Int(achievement.progress * 100))%")
                     .font(.caption2)
                     .foregroundColor(.secondary)
+            } else {
+                // Spacer to maintain consistent height
+                Color.clear
+                    .frame(height: 16)
             }
         }
         .padding(8)
-        .frame(height: 140)
+        .frame(maxWidth: .infinity, minHeight: 130, maxHeight: 130)
         .background(Color(.systemBackground))
         .cornerRadius(12)
         .overlay(

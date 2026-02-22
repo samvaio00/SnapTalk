@@ -2,6 +2,7 @@ import SwiftUI
 import AVFoundation
 import UserNotifications
 
+@MainActor
 struct OnboardingView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var currentPage = 0
@@ -127,6 +128,7 @@ struct OnboardingView: View {
 }
 
 // MARK: - Welcome Page
+@MainActor
 struct WelcomePage: View {
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     
@@ -186,6 +188,7 @@ struct WelcomePage: View {
 }
 
 // MARK: - Capture Page
+@MainActor
 struct CapturePage: View {
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     
@@ -243,6 +246,7 @@ struct CapturePage: View {
 }
 
 // MARK: - Clarify Page
+@MainActor
 struct ClarifyPage: View {
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     
@@ -297,6 +301,7 @@ struct ClarifyPage: View {
 }
 
 // MARK: - Complete Page
+@MainActor
 struct CompletePage: View {
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     
@@ -354,6 +359,7 @@ struct CompletePage: View {
 }
 
 // MARK: - Permissions Page
+@MainActor
 struct PermissionsPage: View {
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     
@@ -441,6 +447,7 @@ struct PermissionRow: View {
 }
 
 // MARK: - Category Badge
+@MainActor
 struct CategoryBadge: View {
     let icon: String
     let label: String

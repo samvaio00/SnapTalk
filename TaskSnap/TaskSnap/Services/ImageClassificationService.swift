@@ -59,40 +59,35 @@ class ImageClassificationService {
     }
     
     func classifyImage(_ image: UIImage, completion: @escaping (Result<ClassificationResult, ClassificationError>) -> Void) {
-        // Since we're not including the actual ML model in this MVP,
-        // we'll simulate classification with keyword-based approach
-        
-        // In production, you would use Vision framework:
-        /*
-        guard let model = model else {
-            completion(.failure(.modelNotLoaded))
-            return
-        }
-        
-        let request = VNCoreMLRequest(model: model) { request, error in
-            guard let results = request.results as? [VNClassificationObservation],
-                  let topResult = results.first else {
-                completion(.failure(.classificationFailed))
-                return
-            }
+        // Use SmartCategoryService for actual image analysis
+        DispatchQueue.global(qos: .userInitiated).async {
+            let suggestions = SmartCategoryService.shared.suggestCategory(for: image)
             
-            let result = self.processClassification(topResult.identifier, confidence: Double(topResult.confidence))
-            completion(.success(result))
-        }
-        
-        guard let ciImage = CIImage(image: image) else {
-            completion(.failure(.imageProcessingFailed))
-            return
-        }
-        
-        let handler = VNImageRequestHandler(ciImage: ciImage)
-        try? handler.perform([request])
-        */
-        
-        // Simulated classification for MVP
-        DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) {
-            let result = self.simulatedClassification()
-            completion(.success(result))
+            // Get the highest confidence suggestion
+            if let bestSuggestion = suggestions.first {
+                let titles = self.categoryTitles[bestSuggestion.category] ?? ["New Task"]
+                let title = titles.randomElement() ?? "New Task"
+                
+                let result = ClassificationResult(
+                    suggestedTitle: title,
+                    category: bestSuggestion.category,
+                    confidence: bestSuggestion.confidence
+                )
+                
+                DispatchQueue.main.async {
+                    completion(.success(result))
+                }
+            } else {
+                // Fallback to generic result
+                let result = ClassificationResult(
+                    suggestedTitle: "New Task",
+                    category: .other,
+                    confidence: 0.5
+                )
+                DispatchQueue.main.async {
+                    completion(.success(result))
+                }
+            }
         }
     }
     

@@ -1,12 +1,14 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+@MainActor
 struct DashboardView: View {
     @ObservedObject var taskViewModel: TaskViewModel
     @ObservedObject var gamificationViewModel: GamificationViewModel
     @StateObject private var syncManager = SyncManager.shared
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     let onCaptureTap: () -> Void
+    let onSuggestionTap: ((String, TaskCategory, String) -> Void)?
     
     @State private var selectedTask: TaskEntity?
     @State private var showingTaskDetail = false
@@ -259,8 +261,13 @@ struct DashboardView: View {
             
             // AI Task Suggestions
             TaskSuggestionsView(currentTask: nil) { suggestion in
-                // Could pre-fill a new task with this suggestion
-                print("Selected suggestion: \(suggestion.title)")
+                // Open CaptureView with pre-filled suggestion data
+                if let onSuggestionTap = onSuggestionTap {
+                    onSuggestionTap(suggestion.title, suggestion.category, suggestion.reason)
+                } else {
+                    // Fallback: create task directly if no handler provided
+                    createTaskFromSuggestion(suggestion)
+                }
             }
         }
         .padding(.horizontal)
@@ -557,9 +564,20 @@ struct DashboardView: View {
         // Show toast
         showToast(message: "Task completed!", icon: "checkmark.circle.fill", color: Color("doneColor"))
         
-        // Trigger celebration
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            completedTask = task
+        // Trigger celebration animation first, then show VictoryView
+        completedTask = task
+        
+        // Determine which animation to play based on task category
+        let animation: TaskSnapAnimation
+        if task.taskCategory == .clean {
+            animation = .organizeTaskComplete
+        } else {
+            animation = .taskComplete
+        }
+        
+        // Play animation
+        AnimationManager.shared.play(animation) {
+            // Show VictoryView after animation completes
             showingVictoryView = true
         }
     }
@@ -585,7 +603,7 @@ struct DashboardView: View {
         Haptics.shared.medium()
         
         // Sound feedback
-        SoundManager.shared.play(.tap)
+        SoundEffectManager.shared.play(.buttonTap)
         
         // Update status
         withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
@@ -601,7 +619,7 @@ struct DashboardView: View {
         Haptics.shared.light()
         
         // Sound feedback
-        SoundManager.shared.play(.tap)
+        SoundEffectManager.shared.play(.buttonTap)
         
         // Update status
         withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
@@ -614,10 +632,21 @@ struct DashboardView: View {
         let color = status == .done ? Color("doneColor") : (status == .doing ? Color("doingColor") : Color("todoColor"))
         showToast(message: message, icon: icon, color: color)
         
-        // If moved to done, trigger celebration
+        // If moved to done, trigger celebration animation then VictoryView
         if status == .done {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                completedTask = task
+            completedTask = task
+            
+            // Determine which animation to play
+            let animation: TaskSnapAnimation
+            if task.taskCategory == .clean {
+                animation = .organizeTaskComplete
+            } else {
+                animation = .taskComplete
+            }
+            
+            // Play animation
+            AnimationManager.shared.play(animation) {
+                // Show VictoryView after animation completes
                 showingVictoryView = true
             }
         }
@@ -625,7 +654,7 @@ struct DashboardView: View {
     
     private func deleteTask(_ task: TaskEntity) {
         // Haptic feedback
-        Haptics.shared.notification(type: .warning)
+        Haptics.shared.warning()
         
         // Sound feedback
         SoundEffectManager.shared.play(.error)
@@ -652,6 +681,35 @@ struct DashboardView: View {
         let icon = newUrgentState ? "exclamationmark.circle.fill" : "checkmark.circle.fill"
         let color = newUrgentState ? Color("urgencyHigh") : .accentColor
         showToast(message: message, icon: icon, color: color)
+    }
+    
+    // MARK: - Create Task from Suggestion
+    private func createTaskFromSuggestion(_ suggestion: TaskSuggestion) {
+        // Check if we can create a task
+        guard canCreateTask else {
+            showingLimitAlert = true
+            return
+        }
+        
+        // Create the task
+        let task = taskViewModel.createTask(
+            title: suggestion.title,
+            description: "Suggested based on: \(suggestion.reason)",
+            category: suggestion.category,
+            beforeImage: nil,
+            dueDate: nil,
+            isUrgent: false
+        )
+        
+        // Show success toast
+        showToast(
+            message: "Added: \(suggestion.title)",
+            icon: "plus.circle.fill",
+            color: .accentColor
+        )
+        
+        // Haptic feedback
+        Haptics.shared.success()
     }
     
     // MARK: - Mini Celebration
@@ -715,7 +773,7 @@ struct SwipeableTaskCard: View {
     @State private var dragRotation: Double = 0
     @State private var showDeleteConfirmation = false
     
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         TaskCardContent(
@@ -962,7 +1020,7 @@ struct SwipeableDoneCard: View {
     @State private var completionPulse: CGFloat = 1.0
     @State private var showDeleteConfirmation = false
     
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         DoneTaskCardContent(
@@ -1071,7 +1129,7 @@ struct TaskCardContent: View {
     var isDragging: Bool = false
     var dragRotation: Double = 0
     
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1162,7 +1220,7 @@ struct DoneTaskCardContent: View {
     let onAddAfterImage: () -> Void
     let completionPulse: CGFloat
     
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1286,7 +1344,7 @@ struct DraggableTaskCard: View {
     @State private var dropScale: CGFloat = 1.0
     @State private var dragRotation: Double = 0
     
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         TaskCardContent(
@@ -1403,7 +1461,7 @@ struct DoneTaskCard: View {
     @State private var appeared = false
     @State private var completionPulse: CGFloat = 1.0
     
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1557,7 +1615,7 @@ struct MiniConfettiBurst: View {
     let position: CGPoint
     
     @State private var particles: [MiniParticle] = []
-    @Environment(\.reducedMotion) var reducedMotion
+    @Environment(\.accessibilityReduceMotion) var reducedMotion
     
     var body: some View {
         TimelineView(.animation) { timeline in
@@ -1724,6 +1782,7 @@ extension View {
     }
 }
 
+@MainActor
 struct UrgencyGlowModifier: ViewModifier {
     let level: UrgencyLevel
     @State private var isAnimating = false
@@ -1762,6 +1821,7 @@ struct UrgencyGlowModifier: ViewModifier {
     DashboardView(
         taskViewModel: TaskViewModel(context: PersistenceController.preview.container.viewContext),
         gamificationViewModel: GamificationViewModel(),
-        onCaptureTap: {}
+        onCaptureTap: {},
+        onSuggestionTap: nil
     )
 }

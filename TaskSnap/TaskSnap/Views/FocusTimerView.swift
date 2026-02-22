@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import CoreData
 
 struct FocusTimerView: View {
     let task: TaskEntity
@@ -765,7 +766,7 @@ struct BreakSheetView: View {
 // MARK: - Focus Session History View
 struct FocusSessionHistoryView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var sessions: [FocusSession] = []
+    @State private var sessions: [FocusSessionViewModel] = []
     
     var body: some View {
         NavigationView {
@@ -847,7 +848,7 @@ struct FocusSessionHistoryView: View {
         
         do {
             let entities = try context.fetch(request)
-            sessions = entities.map { FocusSession(from: $0) }
+            sessions = entities.map { FocusSessionViewModel(from: $0) }
         } catch {
             print("Failed to load sessions: \(error)")
         }
@@ -866,7 +867,7 @@ struct FocusSessionHistoryView: View {
 
 // MARK: - Session Row
 struct SessionRow: View {
-    let session: FocusSession
+    let session: FocusSessionViewModel
     
     var body: some View {
         HStack(spacing: 12) {
@@ -943,7 +944,7 @@ struct StatBox: View {
 }
 
 // MARK: - Focus Session Model
-struct FocusSession: Identifiable {
+struct FocusSessionViewModel: Identifiable {
     let id: UUID
     let taskId: UUID?
     let taskTitle: String

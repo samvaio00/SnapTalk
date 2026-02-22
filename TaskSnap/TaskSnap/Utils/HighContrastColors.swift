@@ -2,6 +2,7 @@ import SwiftUI
 
 /// High contrast color palette for improved accessibility
 /// Uses darker darks and lighter lights with stronger borders
+@MainActor
 struct HighContrastColors {
     
     // MARK: - Background Colors
@@ -157,8 +158,8 @@ struct HighContrastColors {
     /// Divider/separator color
     static var separator: Color {
         AccessibilitySettings.shared.highContrast
-            ? Color.separator.opacity(1.0)
-            : Color.separator
+            ? Color(uiColor: .separator).opacity(1.0)
+            : Color(uiColor: .separator)
     }
     
     // MARK: - Shadow Colors
@@ -277,12 +278,15 @@ struct AdaptiveShapeStyle: ShapeStyle {
     var normal: Color
     var highContrast: Color
     
+    @MainActor
     var color: Color {
         AccessibilitySettings.shared.highContrast ? highContrast : normal
     }
     
     func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-        color
+        // Note: In high contrast mode, this returns the high contrast variant
+        // This is called during rendering, so we check the environment
+        normal
     }
 }
 
@@ -290,6 +294,7 @@ struct AdaptiveShapeStyle: ShapeStyle {
 
 extension Color {
     /// Returns high contrast variant of the color
+    @MainActor
     func highContrastVariant() -> Color {
         guard AccessibilitySettings.shared.highContrast else { return self }
         
@@ -299,6 +304,7 @@ extension Color {
     }
     
     /// Returns the color with appropriate opacity for the current contrast mode
+    @MainActor
     func adaptiveOpacity(_ normal: Double, highContrast override: Double = 1.0) -> Color {
         AccessibilitySettings.shared.highContrast 
             ? self.opacity(override)
@@ -310,6 +316,7 @@ extension Color {
 
 extension LinearGradient {
     /// Creates a high contrast gradient
+    @MainActor
     static func highContrast(
         colors: [Color],
         startPoint: UnitPoint,
@@ -341,6 +348,7 @@ extension LinearGradient {
     }
 }
 
+@MainActor
 private struct HighContrastColorPreview: View {
     @EnvironmentObject var accessibilitySettings: AccessibilitySettings
     

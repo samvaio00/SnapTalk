@@ -1,6 +1,7 @@
 import Foundation
 import CoreData
 import Combine
+import SwiftUI
 
 // MARK: - Insight Types
 enum InsightType: String, CaseIterable {
@@ -55,7 +56,7 @@ enum InsightType: String, CaseIterable {
 
 // MARK: - Pattern Insight
 struct PatternInsight: Identifiable {
-    let id = UUID()
+    var id = UUID()
     let type: InsightType
     let title: String
     let description: String

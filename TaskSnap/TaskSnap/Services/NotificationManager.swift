@@ -286,6 +286,7 @@ class NotificationManager: NSObject, ObservableObject {
 }
 
 // MARK: - UNUserNotificationCenterDelegate
+@MainActor
 extension NotificationManager: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         // Show notification even when app is in foreground

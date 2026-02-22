@@ -2,6 +2,7 @@ import Foundation
 import CoreData
 import CloudKit
 import Combine
+import SwiftUI
 
 // MARK: - Enums
 enum SpaceRole: String, CaseIterable {
@@ -133,6 +134,14 @@ struct ShareInvitation: Identifiable {
     }
 }
 
+// MARK: - ShareInvitationEntity Extension
+extension ShareInvitationEntity {
+    var isExpired: Bool {
+        guard let expiresAt = expiresAt else { return false }
+        return Date() > expiresAt
+    }
+}
+
 // MARK: - Share Manager
 class ShareManager: ObservableObject {
     static let shared = ShareManager()
@@ -145,7 +154,7 @@ class ShareManager: ObservableObject {
     
     private let context: NSManagedObjectContext
     private var cancellables = Set<AnyCancellable>()
-    private var currentUserId: String?
+    var currentUserId: String?
     private var currentUserName: String?
     
     private init(context: NSManagedObjectContext = PersistenceController.shared.container.viewContext) {
@@ -159,7 +168,7 @@ class ShareManager: ObservableObject {
     
     private func loadCurrentUserInfo() {
         // Get iCloud user ID if available
-        CKContainer.default().fetchUserRecordID { [weak self] recordID, error in
+        CKContainer.default().fetchUserRecordIDWithCompletion { [weak self] recordID, error in
             DispatchQueue.main.async {
                 if let recordID = recordID {
                     self?.currentUserId = recordID.recordName
@@ -302,7 +311,7 @@ class ShareManager: ObservableObject {
     }
     
     func unshareTask(_ task: TaskEntity) {
-        guard task.createdByUserId == currentUserId || canManageSpace(id: task.sharedSpaceId) else {
+        guard task.createdByUserId == currentUserId || (task.sharedSpaceId != nil && canManageSpace(id: task.sharedSpaceId!)) else {
             errorMessage = "You don't have permission to unshare this task"
             return
         }
@@ -653,7 +662,7 @@ class ShareManager: ObservableObject {
 
 // MARK: - CKContainer Extension
 extension CKContainer {
-    func fetchUserRecordID(completion: @escaping (CKRecord.ID?, Error?) -> Void) {
+    func fetchUserRecordIDWithCompletion(completion: @escaping (CKRecord.ID?, Error?) -> Void) {
         fetchUserRecordID(completionHandler: completion)
     }
 }

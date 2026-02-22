@@ -1,6 +1,7 @@
 import Foundation
 import CoreData
 import NaturalLanguage
+import SwiftUI
 
 // MARK: - Task Suggestion
 struct TaskSuggestion: Identifiable {
@@ -27,6 +28,8 @@ class TaskSuggestionService: ObservableObject {
     
     // MARK: - Generate Suggestions
     func generateSuggestions(for currentTask: TaskEntity? = nil, limit: Int = 5) {
+        // Clear existing suggestions first to show loading state
+        suggestions = []
         isLoading = true
         
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
@@ -56,11 +59,19 @@ class TaskSuggestionService: ObservableObject {
             let uniqueSuggestions = self.removeDuplicates(allSuggestions)
             let sortedSuggestions = uniqueSuggestions.sorted { $0.confidence > $1.confidence }
             
-            DispatchQueue.main.async {
+            // Add slight delay for visual feedback
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                 self.suggestions = Array(sortedSuggestions.prefix(limit))
                 self.isLoading = false
             }
         }
+    }
+    
+    // MARK: - Force Refresh
+    func forceRefresh(for currentTask: TaskEntity? = nil, limit: Int = 5) {
+        // Clear cache and regenerate
+        suggestions = []
+        generateSuggestions(for: currentTask, limit: limit)
     }
     
     // MARK: - Recurring Task Suggestions
@@ -394,11 +405,17 @@ struct TaskSuggestionsView: View {
                         .scaleEffect(0.8)
                 } else {
                     Button {
-                        service.generateSuggestions(for: currentTask)
+                        // Rotate the icon animation
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            service.forceRefresh(for: currentTask)
+                        }
                     } label: {
                         Image(systemName: "arrow.clockwise")
                             .font(.caption)
+                            .rotationEffect(.degrees(service.isLoading ? 360 : 0))
+                            .animation(service.isLoading ? .linear(duration: 1).repeatForever(autoreverses: false) : .default, value: service.isLoading)
                     }
+                    .disabled(service.isLoading)
                 }
             }
             

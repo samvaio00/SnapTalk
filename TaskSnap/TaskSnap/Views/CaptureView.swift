@@ -1,6 +1,7 @@
 import SwiftUI
 import PhotosUI
 
+@MainActor
 struct CaptureView: View {
     @ObservedObject var taskViewModel: TaskViewModel
     @Binding var isPresented: Bool
@@ -11,6 +12,11 @@ struct CaptureView: View {
     @State private var showCameraPicker = false
     @State private var showCameraView = false
     @State private var showLimitAlert = false
+    
+    // Optional pre-filled data for suggested tasks
+    var prefilledTitle: String?
+    var prefilledCategory: TaskCategory?
+    var prefilledDescription: String?
     
     private var activeTaskCount: Int {
         taskViewModel.todoTasks.count + taskViewModel.doingTasks.count
@@ -62,6 +68,18 @@ struct CaptureView: View {
                     captureViewModel.analyzeImage(newImage!)
                     // Play capture success animation
                     AnimationManager.shared.play(.captureSuccess)
+                }
+            }
+            .onAppear {
+                // Apply pre-filled data if provided
+                if let title = prefilledTitle {
+                    captureViewModel.taskTitle = title
+                }
+                if let category = prefilledCategory {
+                    captureViewModel.selectedCategory = category
+                }
+                if let description = prefilledDescription {
+                    captureViewModel.taskDescription = description
                 }
             }
             .alert("Task Limit Reached", isPresented: $showLimitAlert) {

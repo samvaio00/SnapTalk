@@ -1,6 +1,7 @@
 import Foundation
 import AVFoundation
 import Combine
+import UserNotifications
 
 // MARK: - Focus Sound Types
 enum FocusSound: String, CaseIterable, Identifiable {

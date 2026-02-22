@@ -3,6 +3,7 @@ import Combine
 import CoreData
 
 // MARK: - Theme Manager
+@MainActor
 class ThemeManager: ObservableObject {
     static let shared = ThemeManager()
     

@@ -44,46 +44,24 @@ class PersistenceController: ObservableObject {
         if inMemory {
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
         } else {
+            // Setup store WITHOUT CloudKit initially for fast startup
             setupStoreDescription()
         }
         
-        container.loadPersistentStores(completionHandler: { [weak self] (storeDescription, error) in
+        // Load store synchronously (fast without CloudKit)
+        container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
-            
-            // Setup CloudKit sync notifications
-            self?.setupCloudKitNotifications()
         })
         
         container.viewContext.automaticallyMergesChangesFromParent = true
-        // Use a merge policy that prefers the most recent change
         container.viewContext.mergePolicy = NSMergeByPropertyStoreTrumpMergePolicy
-    }
-    
-    // MARK: - CloudKit Notifications
-    
-    private func setupCloudKitNotifications() {
-        // Listen for remote changes from CloudKit
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleRemoteChange),
-            name: .NSPersistentStoreRemoteChange,
-            object: container.persistentStoreCoordinator
-        )
-    }
-    
-    @objc private func handleRemoteChange(_ notification: Notification) {
-        print("CloudKit remote change received")
         
-        // Process history changes to update UI
-        container.viewContext.perform { [weak self] in
-            // Refresh all objects to get latest CloudKit data
-            self?.container.viewContext.refreshAllObjects()
-            
-            // Post notification to refresh UI
-            DispatchQueue.main.async {
-                NotificationCenter.default.post(name: .cloudKitSyncCompleted, object: nil)
+        // Enable CloudKit AFTER initial load if needed (async)
+        if !inMemory && SyncManager.shared.isSyncEnabled {
+            DispatchQueue.global(qos: .background).async { [weak self] in
+                self?.enableCloudKitAsync()
             }
         }
     }
@@ -96,9 +74,36 @@ class PersistenceController: ObservableObject {
         // Enable history tracking (needed for both local and CloudKit)
         description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         
-        // Check if CloudKit was previously enabled
-        if SyncManager.shared.isSyncEnabled {
-            enableCloudKitSync(in: description)
+        // Note: CloudKit is NOT enabled here - it's enabled async after load
+    }
+    
+    // MARK: - CloudKit Async Enable
+    
+    private func enableCloudKitAsync() {
+        guard let description = container.persistentStoreDescriptions.first else { return }
+        
+        enableCloudKitSync(in: description)
+        
+        // Setup notifications
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleRemoteChange),
+            name: .NSPersistentStoreRemoteChange,
+            object: container.persistentStoreCoordinator
+        )
+        
+        print("CloudKit enabled asynchronously")
+    }
+    
+    @objc private func handleRemoteChange(_ notification: Notification) {
+        print("CloudKit remote change received")
+        
+        container.viewContext.perform { [weak self] in
+            self?.container.viewContext.refreshAllObjects()
+            
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(name: .cloudKitSyncCompleted, object: nil)
+            }
         }
     }
     

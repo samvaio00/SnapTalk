@@ -748,7 +748,7 @@ class BackupService: ObservableObject {
     
     // MARK: - Helpers
     
-    private func isICloudAvailable() -> Bool {
+    func isICloudAvailable() -> Bool {
         return iCloudContainerURL != nil
     }
     

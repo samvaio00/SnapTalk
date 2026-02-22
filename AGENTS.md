@@ -2,143 +2,140 @@
 
 ## Project Overview
 
-**TaskSnap** is a product specification project for an iOS visual task management app designed specifically for users with ADHD (Attention Deficit Hyperactivity Disorder). The project currently exists as a set of detailed planning documents rather than a codebase with source files.
+**TaskSnap** is an iOS visual task management app designed specifically for users with ADHD (Attention Deficit Hyperactivity Disorder). The app has progressed from specification to a fully functional MVP.
 
-- **Project Type**: Product Specification / Planning Documents
-- **Platform**: iOS (iPhone/iPad), with future Apple Watch support planned
+- **Project Type**: iOS Application (Swift/SwiftUI)
+- **Platform**: iOS 17.6+ (iPhone/iPad)
 - **Target Audience**: Adults with ADHD, visual learners, individuals with executive function challenges
 - **Tagline**: "Capture Your Chaos. See Your Success."
-- **MVP Budget**: $30K-50K
-- **MVP Timeline**: 3-4 months
 
 ## Project Structure
 
-This project directory contains only specification documents:
-
 ```
 /Users/warnergears/Documents/Projects/SnapTask/
-├── AGENTS.md              # This file - AI agent project documentation
-├── TaskSnap Enhancement.md # Strategic improvements and feature analysis
-└── TaskSnap.txt            # Full project specification document
+├── AGENTS.md                          # This file - AI agent project documentation
+├── README.md                          # Project readme
+├── TaskSnap/                          # Main Xcode project
+│   ├── TaskSnap.xcodeproj/           # Xcode project files
+│   ├── TaskSnap/
+│   │   ├── Views/                    # SwiftUI view files
+│   │   ├── ViewModels/               # Observable objects
+│   │   ├── Models/                   # CoreData entities & structs
+│   │   ├── Services/                 # Business logic services
+│   │   ├── Utils/                    # Utilities & helpers
+│   │   ├── Assets.xcassets/          # Images & colors
+│   │   ├── Resources/Animations/     # MP4 video animations
+│   │   └── TaskSnap.xcdatamodeld/    # CoreData model
+│   └── TaskSnapWidgets/              # Widget extension
+├── docs/
+│   └── animations/                   # Source animation videos
+└── docs/                             # Documentation
 ```
 
-### Key Documents
-
-| File | Description |
-|------|-------------|
-| `TaskSnap.txt` | Complete product specification including features, UI/UX design, technical stack, and monetization |
-| `TaskSnap Enhancement.md` | Strategic analysis document outlining ADHD-first design philosophy and competitive advantages |
-
-## Technology Stack (Planned)
-
-The specification outlines the following planned technical implementation:
+## Technology Stack (Implemented)
 
 | Component | Technology |
 |-----------|------------|
-| **Language** | Swift 5.0+ |
+| **Language** | Swift 6.0 |
 | **UI Framework** | SwiftUI |
-| **Local Storage** | Core Data + FileManager |
-| **AI/ML** | Vision Framework + Core ML (MobileNetV3) |
+| **Local Storage** | Core Data |
+| **Sync** | CloudKit (optional, enabled in Settings) |
+| **AI/ML** | Vision Framework + MobileNetV3 |
 | **Widgets** | WidgetKit |
-| **Sync** | iCloud (Pro tier) |
+| **Build** | Xcode 16+ |
 
-## Core Concept
+## Core Features (Implemented)
 
-TaskSnap replaces traditional text-heavy to-do lists with a photo-centric workflow:
+### Phase 1 (MVP) - COMPLETE
+- ✅ **Lock Screen Widgets**: One-tap photo capture
+- ✅ **Dopamine Dashboard**: Kanban-style visual task board (To Do / Doing / Done)
+- ✅ **Photo Tasks**: Before/after photo capture
+- ✅ **Victory View**: Before-and-after photo comparison
+- ✅ **Achievement System**: Pattern-based rewards
+- ✅ **Streak Tracking**: Visual plant growth
+- ✅ **8 Celebration Animations**: MP4 video animations with fallback
+- ✅ **Focus Mode**: Virtual body doubling room
+- ✅ **Analytics**: Task completion insights
+- ✅ **More Menu**: Consolidated Awards, Stats, Settings
+- ✅ **Consolidated Tab Bar**: Tasks, Streak, Focus, Shared, More
 
-1. **Capture**: Take a photo of something that needs attention (messy desk, broken item, etc.)
-2. **Clarify**: AI suggests a task title, or user taps a quick category icon
-3. **Complete**: Take an "after" photo to create a satisfying visual record of accomplishment
+### UI Improvements
+- ✅ Neon color scheme (Cyan, Pink, Green)
+- ✅ Decluttered tab bar with More menu
+- ✅ Launch screen with branding
+- ✅ Loading states
+- ✅ Error handling
 
-### Key Features (MVP - Phase 1)
+### Performance
+- ✅ Fast startup (CloudKit loads async)
+- ✅ Video animations (no lag)
+- ✅ Background CoreData operations
 
-- **Lock Screen & Home Screen Widgets**: One-tap photo capture
-- **Dopamine Dashboard**: Kanban-style visual task board (To Do / Doing / Done)
-- **Urgency Glow**: Visual indicators for approaching deadlines
-- **Victory View**: Before-and-after photo comparison with celebration animations
-- **Visual Streak Tracker**: Growing plant/character that responds to daily completion
-- **Achievement Badges**: Pattern-based rewards ("Morning Warrior", "Clutter Buster")
+## Known Issues
 
-### Advanced Features (Phase 2)
+| Issue | Status | Notes |
+|-------|--------|-------|
+| Empty color names in logs | ⚠️ Minor | Some UI elements have empty color strings - doesn't affect functionality |
+| CloudKit push notifications | ⚠️ Optional | Background mode not configured - sync still works |
+| Portrait video animations | ✅ Fixed | Now respects device orientation |
+| Daily goal animation | ✅ Fixed | Only plays once per day |
 
-- **Focus Mode**: Visual task timer with shrinking circle progress indicator
-- **Virtual Body Doubling Room**: Shared presence workspace for accountability
-- **iCloud Sync & Shared Spaces**: Cross-device sync and family collaboration
-- **Pattern Recognition**: AI insights into productivity patterns
+## Recent Changes
 
-## ADHD-First Design Principles
+### Latest Build
+- Fixed video animations to show full content (resizeAspect)
+- Daily goal animation now only plays once per day
+- Test animation button plays random animation
+- Improved app startup time (async CloudKit)
+- Added LaunchScreen.storyboard
+- Consolidated tab bar (4 main + More menu)
+- Neon color updates (todo/doing/done)
 
-The app is designed with these core principles:
+## Build Instructions
 
-1. **Dopamine-First Design**: Every interaction provides immediate, satisfying feedback
-2. **Reduce Time-to-Action**: Minimize steps between intention and action (widgets, quick capture)
-3. **Embrace Visual Thinking**: Prioritize images and icons over text
-4. **Support Executive Functions**: UI acts as external scaffold for working memory
-5. **Sensory-Friendly & Customizable**: Themes, adjustable animations, choice of sounds
+```bash
+cd /Users/warnergears/Documents/Projects/SnapTask/TaskSnap
+xcodebuild -project TaskSnap.xcodeproj -scheme TaskSnap -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' build
+```
 
-## Monetization Model
+Deploy to device:
+```bash
+xcrun devicectl device install app --device <device-id> <path-to-.app>
+```
 
-### Free Tier ("Starter")
-- Up to 15 active tasks
-- Core photo task creation and completion
-- Basic AI title suggestions
-- Standard animations and haptics
-- Local storage only
+## Key Files
 
-### Pro Tier ("Momentum") - $5.99/month or $59.99/year
-- Unlimited tasks
-- iCloud sync across devices
-- Advanced gamification and celebration themes
-- Focus mode and virtual body doubling
-- Enhanced analytics and AI features
-- Priority support
-
-## AI Strategy
-
-- **MVP Approach**: Use pre-trained MobileNetV3 (no custom training)
-- **Privacy-First**: All image processing on-device, photos never uploaded
-- **Categories**: Focus on 10-12 broad, high-accuracy categories
-- **Future**: Pattern recognition and "Clutter Score" analysis
-
-## When Working on This Project
-
-### If Adding Code
-When this project transitions from specification to implementation:
-
-1. **Create proper iOS project structure** with Xcode
-2. **Follow SwiftUI best practices** for declarative UI
-3. **Implement Core Data** for local persistence
-4. **Integrate Core ML** with MobileNetV3 for on-device image classification
-5. **Add WidgetKit extension** for lock screen widgets
-
-### Document Maintenance
-
-When modifying specifications:
-- Keep both `TaskSnap.txt` and `TaskSnap Enhancement.md` in sync
-- Update version numbers when making significant changes
-- Document removed/deferred features with rationale
-
-### Key Files to Reference
-
-| Question | Refer To |
-|----------|----------|
-| What features are in MVP? | `TaskSnap.txt` - "MVP FEATURES (Phase 1)" section |
-| What was removed from scope? | `TaskSnap Enhancement.md` - "Features REMOVED for MVP Viability" |
-| What's the UI design approach? | `TaskSnap.txt` - "ENHANCED USER INTERFACE & EXPERIENCE" |
-| What's the competitive advantage? | `TaskSnap Enhancement.md` - "Key Strategic Advantages" |
-
-## Current Status
-
-⚠️ **This is a planning/specification project only** - no source code exists yet.
-
-The project is ready for:
-- Development team review and estimation
-- Prototype/MVP development
-- Community validation (r/ADHD feedback as suggested in Enhancement doc)
+| Purpose | File |
+|---------|------|
+| Main app entry | `TaskSnap/TaskSnap/TaskSnapApp.swift` |
+| Animation system | `TaskSnap/TaskSnap/Views/AnimationView.swift` |
+| Dashboard UI | `TaskSnap/TaskSnap/Views/DashboardView.swift` |
+| Tab bar | `TaskSnap/TaskSnap/Views/ContentView.swift` |
+| CoreData | `TaskSnap/TaskSnap/PersistenceController.swift` |
+| Notifications | `TaskSnap/TaskSnap/Services/NotificationManager.swift` |
 
 ## Notes for AI Agents
 
-- This project contains **no build system, no tests, and no runnable code**
-- All "architecture" references in this document refer to the **planned** architecture from specifications
-- Any code generation should create new iOS/Swift project files from scratch
-- The specifications are written in English and use iOS/macOS development terminology
+- **Build System**: Xcode project with Swift 6, strict concurrency enabled
+- **CoreData**: Uses NSPersistentCloudKitContainer with optional CloudKit sync
+- **Animations**: 8 MP4 videos + programmatic fallback via AnimationView
+- **Accessibility**: Supports Reduce Motion, High Contrast, Dynamic Type
+- **Testing**: Test on physical device for camera/CloudKit features
+
+## When Making Changes
+
+1. Build and test on device after significant changes
+2. Update this AGENTS.md with new features/fixes
+3. Keep animations in `Resources/Animations/` folder
+4. Follow existing SwiftUI patterns for new views
+5. Use `@MainActor` for UI-related classes
+
+## Current Status
+
+✅ **MVP Complete and Functional** - App is buildable, installable, and usable.
+
+Next potential enhancements:
+- Apple Watch companion app
+- Siri Shortcuts integration
+- Additional celebration themes
+- Social sharing features

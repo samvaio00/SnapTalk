@@ -2,6 +2,7 @@ import Foundation
 import CoreImage
 import Vision
 import UIKit
+import SwiftUI
 
 // MARK: - Smart Category Suggestion
 struct SmartCategorySuggestion {

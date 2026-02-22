@@ -11,6 +11,19 @@ class GamificationViewModel: NSObject, ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var fetchController: NSFetchedResultsController<TaskEntity>?
     
+    // Use UserDefaults to persist daily goal animation state - checks same day properly
+    private var hasShownDailyGoalAnimation: Bool {
+        get {
+            guard let lastShownDate = UserDefaults.standard.object(forKey: "dailyGoalAnimationDate") as? Date else {
+                return false
+            }
+            return Calendar.current.isDate(lastShownDate, inSameDayAs: Date())
+        }
+        set {
+            UserDefaults.standard.set(Date(), forKey: "dailyGoalAnimationDate")
+        }
+    }
+    
     init(context: NSManagedObjectContext = PersistenceController.shared.container.viewContext) {
         self.viewContext = context
         super.init()
@@ -40,7 +53,7 @@ class GamificationViewModel: NSObject, ObservableObject {
         
         do {
             try fetchController?.performFetch()
-            fetchTodayTasks()
+            // Don't call fetchTodayTasks here - let the delegate handle it
         } catch {
             print("Error setting up fetch controller: \(error)")
         }
@@ -60,8 +73,18 @@ class GamificationViewModel: NSObject, ObservableObject {
         request.sortDescriptors = [NSSortDescriptor(keyPath: \TaskEntity.completedAt, ascending: false)]
         
         do {
+            let previousCount = todayTasks.count
             todayTasks = try viewContext.fetch(request)
             print("Fetched \(todayTasks.count) tasks for today")
+            
+            // Check if daily goal (3 tasks) was just reached
+            let shouldShowAnimation = todayTasks.count >= 3 && previousCount < 3 && !hasShownDailyGoalAnimation
+            if shouldShowAnimation {
+                hasShownDailyGoalAnimation = true  // This saves to UserDefaults
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    AnimationManager.shared.play(.dailyGoalComplete)
+                }
+            }
         } catch {
             print("Error fetching today's tasks: \(error)")
             todayTasks = []

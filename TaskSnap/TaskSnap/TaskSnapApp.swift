@@ -14,6 +14,7 @@ struct TaskSnapApp: App {
     // MARK: - Launch Screen State
     @State private var showLaunchScreen = true
     @State private var launchScreenOpacity = 1.0
+    @State private var isStoreReady = false
 
     var body: some Scene {
         WindowGroup {
@@ -29,10 +30,12 @@ struct TaskSnapApp: App {
                         .opacity(launchScreenOpacity)
                         .transition(.opacity)
                         .onAppear {
+                            // Quick fade out - store loads synchronously now
                             dismissLaunchScreen()
                         }
                 }
             }
+            .animationOverlay()
         }
     }
     
@@ -66,15 +69,16 @@ struct TaskSnapApp: App {
     
     // MARK: - Launch Screen Dismissal
     private func dismissLaunchScreen() {
-        // Wait 2.5 seconds then fade out launch screen
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-            withAnimation(.easeOut(duration: 0.5)) {
+        // Add small delay for smooth transition
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            withAnimation(.easeOut(duration: 0.3)) {
                 launchScreenOpacity = 0
             }
             
             // Remove from view hierarchy after fade completes
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                 showLaunchScreen = false
+                isStoreReady = true
             }
         }
     }
@@ -172,3 +176,4 @@ class WidgetDataManager {
         }
     }
 }
+

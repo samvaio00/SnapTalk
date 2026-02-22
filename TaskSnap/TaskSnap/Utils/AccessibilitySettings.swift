@@ -62,8 +62,8 @@ class AccessibilitySettings: ObservableObject {
     }
     
     /// Page transition animation
-    var pageTransitionAnimation: Animation {
-        reduceMotion ? .none : .easeInOut(duration: 0.3)
+    var pageTransitionAnimation: Animation? {
+        reduceMotion ? nil : .easeInOut(duration: 0.3)
     }
     
     /// Card entrance animation
@@ -178,6 +178,7 @@ class AccessibilitySettings: ObservableObject {
 
 // MARK: - Environment Key
 
+@MainActor
 private struct AccessibilitySettingsKey: EnvironmentKey {
     static let defaultValue = AccessibilitySettings.shared
 }
