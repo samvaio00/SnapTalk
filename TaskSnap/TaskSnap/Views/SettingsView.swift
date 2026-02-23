@@ -11,6 +11,7 @@ struct SettingsView: View {
     @State private var showingICloudAlert = false
     @State private var showingMigrationAlert = false
     @State private var showingDisableConfirmation = false
+    @State private var showingTutorial = false
     
     // Notification settings
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
@@ -29,6 +30,7 @@ struct SettingsView: View {
     
     private var settingsList: some View {
         List {
+            tutorialSection
             iCloudSyncSection
             backupSection
             themesSection
@@ -38,6 +40,9 @@ struct SettingsView: View {
             aboutSection
         }
         .navigationTitle("Settings")
+        .sheet(isPresented: $showingTutorial) {
+            InteractiveTutorialView()
+        }
         .alert("iCloud Required", isPresented: $showingICloudAlert) {
             Button("OK", role: .cancel) {
                 syncManager.isSyncEnabled = false
@@ -63,6 +68,53 @@ struct SettingsView: View {
             .pressableButton(type: .destructive, hapticEnabled: hapticsEnabled)
         } message: {
             Text("Your data will remain on this device but won't sync with iCloud anymore.")
+        }
+    }
+    
+    @ViewBuilder
+    private var tutorialSection: some View {
+        Section {
+            Button {
+                showingTutorial = true
+                if hapticsEnabled {
+                    Haptics.shared.buttonTap()
+                }
+            } label: {
+                HStack {
+                    Image(systemName: "graduationcap.fill")
+                        .font(.title2)
+                        .frame(width: 40)
+                        .foregroundColor(.accentColor)
+                        .accessibilityHidden(true)
+                    
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Tutorial")
+                            .font(.headline)
+                            .accessibleText(lineLimit: 1)
+                        
+                        Text("Learn how to use TaskSnap")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .accessibleText(lineLimit: 1)
+                    }
+                    
+                    Spacer()
+                    
+                    Image(systemName: "chevron.right")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .foregroundColor(.primary)
+            .pressableButton(type: .secondary, hapticEnabled: hapticsEnabled)
+            .accessibilityLabel("Tutorial")
+            .accessibilityHint("Open interactive tutorial to learn how to use TaskSnap")
+        } header: {
+            Text("Getting Started")
+                .accessibilityAddTraits(.isHeader)
+        } footer: {
+            Text("Replay the tutorial anytime to refresh your memory on how to create, manage, and complete tasks.")
         }
     }
     

@@ -24,13 +24,13 @@ struct TaskSnapApp: App {
                     .opacity(showLaunchScreen ? 0 : 1)
                     .animation(.easeIn(duration: 0.3), value: showLaunchScreen)
                 
-                // MARK: - Launch Screen Overlay
+                // MARK: - Launch Screen Overlay (Video-based)
                 if showLaunchScreen {
-                    LaunchScreen()
+                    VideoSplashScreen()
                         .opacity(launchScreenOpacity)
                         .transition(.opacity)
                         .onAppear {
-                            // Quick fade out - store loads synchronously now
+                            // Dismiss after animation duration (3 seconds)
                             dismissLaunchScreen()
                         }
                 }
@@ -69,8 +69,8 @@ struct TaskSnapApp: App {
     
     // MARK: - Launch Screen Dismissal
     private func dismissLaunchScreen() {
-        // Add small delay for smooth transition
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+        // Wait for splash animation to complete (3 seconds)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
             withAnimation(.easeOut(duration: 0.3)) {
                 launchScreenOpacity = 0
             }

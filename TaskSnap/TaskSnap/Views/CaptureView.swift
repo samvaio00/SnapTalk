@@ -163,6 +163,26 @@ struct CaptureView: View {
                 }
                 .accessibilityLabel("Choose from Photo Library")
                 .accessibilityHint("Opens photo library to select an existing image")
+                
+                // Option to proceed without photo - less prominent
+                Button {
+                    Haptics.shared.buttonTap()
+                    captureViewModel.capturedImage = nil
+                    captureViewModel.reset()
+                    // Skip to task creation form without image
+                } label: {
+                    HStack {
+                        Image(systemName: "text.badge.plus")
+                            .font(.caption)
+                            .accessibilityHidden(true)
+                        Text("Continue without photo")
+                            .font(.subheadline)
+                    }
+                    .foregroundColor(.secondary)
+                    .padding(.vertical, 8)
+                }
+                .accessibilityLabel("Continue without photo")
+                .accessibilityHint("Create a task without adding a photo")
             }
             .padding(.horizontal)
             
@@ -361,11 +381,11 @@ struct CaptureView: View {
                     .cornerRadius(16)
                     .highContrastButton(isPrimary: true)
                 }
-                .disabled(captureViewModel.capturedImage == nil || !canCreateTask)
-                .opacity(captureViewModel.capturedImage == nil || !canCreateTask ? 0.6 : 1)
+                .disabled(!canCreateTask)
+                .opacity(!canCreateTask ? 0.6 : 1)
                 .accessibleTouchTarget()
                 .accessibilityLabel("Create Task")
-                .accessibilityHint(canCreateTask ? "Saves the new task to your dashboard" : "Cannot create task. Limit reached or no photo captured.")
+                .accessibilityHint(canCreateTask ? "Saves the new task to your dashboard" : "Cannot create task. Task limit reached.")
             }
             .padding()
         }

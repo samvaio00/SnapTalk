@@ -60,6 +60,7 @@ struct ContentView: View {
             .ignoresSafeArea(.keyboard)
         }
         .navigationViewStyle(StackNavigationViewStyle())
+        .tutorialOverlay()
         .sheet(isPresented: $showingCaptureView) {
             CaptureView(
                 taskViewModel: taskViewModel,

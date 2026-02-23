@@ -7,6 +7,7 @@ struct DashboardView: View {
     @ObservedObject var gamificationViewModel: GamificationViewModel
     @StateObject private var syncManager = SyncManager.shared
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
+    @ObservedObject private var tutorialManager = TutorialManager.shared
     let onCaptureTap: () -> Void
     let onSuggestionTap: ((String, TaskCategory, String) -> Void)?
     
@@ -55,6 +56,11 @@ struct DashboardView: View {
                     VStack(spacing: 20) {
                         // Header with streak and capture button
                         headerSection
+                        
+                        // Tutorial tip banner (shows for new users)
+                        if !tutorialManager.hasCompletedTutorial && !tutorialManager.hasSkippedTutorial {
+                            tutorialTipBanner
+                        }
                         
                         // Kanban Board with Drag & Drop
                         kanbanBoard
@@ -270,6 +276,60 @@ struct DashboardView: View {
                 }
             }
         }
+        .padding(.horizontal)
+    }
+    
+    // MARK: - Tutorial Tip Banner
+    private var tutorialTipBanner: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                Image(systemName: "lightbulb.fill")
+                    .font(.title2)
+                    .foregroundColor(.yellow)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("New to TaskSnap?")
+                        .font(.headline)
+                    
+                    Text("Learn how to create, manage, and complete tasks")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+                
+                Spacer()
+                
+                Button {
+                    tutorialManager.startTutorial()
+                } label: {
+                    Text("Start Tutorial")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(Color.accentColor)
+                        .cornerRadius(8)
+                }
+            }
+            
+            Button {
+                tutorialManager.skipTutorial()
+            } label: {
+                Text("Don't show again")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+            }
+        }
+        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color(.systemBackground))
+                .shadow(color: .black.opacity(0.1), radius: 5)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color.yellow.opacity(0.3), lineWidth: 2)
+        )
         .padding(.horizontal)
     }
     
@@ -569,9 +629,14 @@ struct DashboardView: View {
         
         // Determine which animation to play based on task category
         let animation: TaskSnapAnimation
-        if task.taskCategory == .clean {
+        switch task.taskCategory {
+        case .clean:
+            animation = .cleanTaskComplete
+        case .health:
+            animation = .healthTaskComplete
+        case .organize:
             animation = .organizeTaskComplete
-        } else {
+        default:
             animation = .taskComplete
         }
         
@@ -638,9 +703,14 @@ struct DashboardView: View {
             
             // Determine which animation to play
             let animation: TaskSnapAnimation
-            if task.taskCategory == .clean {
+            switch task.taskCategory {
+            case .clean:
+                animation = .cleanTaskComplete
+            case .health:
+                animation = .healthTaskComplete
+            case .organize:
                 animation = .organizeTaskComplete
-            } else {
+            default:
                 animation = .taskComplete
             }
             

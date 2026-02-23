@@ -10,6 +10,9 @@
 		7D98062D2F4AC2B800E89872 /* AppAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98062C2F4AC2B800E89872 /* AppAnimation.swift */; };
 		7D98062F2F4AC2BB00E89872 /* AnimationOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D98062E2F4AC2BB00E89872 /* AnimationOverlayView.swift */; };
 		7D9806312F4AC8BE00E89872 /* AnimationLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9806302F4AC8BE00E89872 /* AnimationLog.swift */; };
+		E10689C61BD34D0E816CB042 /* TutorialManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00051C8A2B04B9A9624867A /* TutorialManager.swift */; };
+		EF824473B7C0469AA62172B4 /* TutorialOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493C568045974E3C9B6D136F /* TutorialOverlay.swift */; };
+		622DC9AB95EE4CB99B937EE7 /* InteractiveTutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67EF7536E5654DB4BFFB5E37 /* InteractiveTutorialView.swift */; };
 		AA0000000000000000000001 /* TaskSnapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000001 /* TaskSnapApp.swift */; };
 		AA0000000000000000000002 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000002 /* PersistenceController.swift */; };
 		AA0000000000000000000003 /* Task.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000003 /* Task.swift */; };
@@ -52,6 +55,8 @@
 		AA0000000000000000000073 /* A_AchievementNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000074 /* A_AchievementNotification.swift */; };
 		AA0000000000000000000S01 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000000000000000000S01 /* SettingsView.swift */; };
 		AA000000000000000000B000 /* LaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B100 /* LaunchScreen.swift */; };
+		C8A54AA1707C4AA9B94EB540 /* VideoSplashScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B3EEAC2B3D04A3383713F7F /* VideoSplashScreen.swift */; };
+		BB27F5EAEE78434AB84DCD0B /* PortraitVideoPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DA28238CBD4D6E8A3AA4B8 /* PortraitVideoPlayer.swift */; };
 		AA000000000000000000B001 /* AnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B101 /* AnimationView.swift */; };
 		AA000000000000000000B002 /* AnimationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B102 /* AnimationSettingsView.swift */; };
 		AA000000000000000000B003 /* PatternInsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000B103 /* PatternInsightsView.swift */; };
@@ -90,6 +95,9 @@
 		AE5D8023987FFB982C3A9C1D /* daily_goal_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CA34630DD2EF85BA478B64D5 /* daily_goal_complete.mp4 */; };
 		B11D0860AA34FE4177C09DDE /* focus_start.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 1454D723B7F17F5CC3E3B626 /* focus_start.mp4 */; };
 		53777F4195D6AD48C6A4AD48 /* organize_task_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 71498ACB99080E57996A94D7 /* organize_task_complete.mp4 */; };
+		98B1266B87B741D087324C8C /* clean_task_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 35A3841890C04A4FBA641BAF /* clean_task_complete.mp4 */; };
+		E1B527B320C24794B1F550AD /* health_task_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 906D40D17DE64DA59D48C67E /* health_task_complete.mp4 */; };
+		4C05FEAAA9B8457985A6422E /* tasksnap_splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = A890261A7F9D4A5D9661CE25 /* tasksnap_splash.mp4 */; };
 		4C5968ADC6FB807B70F43288 /* streak_break.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 9F513B4D34126355C70375D4 /* streak_break.mp4 */; };
 		5E8A1E38F16DA1F4F22B5411 /* streak_grow.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 922CAAAD1FD7FFF37898BD0B /* streak_grow.mp4 */; };
 		E72667BA41ECF750EDD4D0E5 /* task_complete.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 764C26E1BFB75BE945355357 /* task_complete.mp4 */; };
@@ -123,7 +131,12 @@
 		7D98062C2F4AC2B800E89872 /* AppAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAnimation.swift; sourceTree = "<group>"; };
 		7D98062E2F4AC2BB00E89872 /* AnimationOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationOverlayView.swift; sourceTree = "<group>"; };
 		7D9806302F4AC8BE00E89872 /* AnimationLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationLog.swift; sourceTree = "<group>"; };
+		493C568045974E3C9B6D136F /* TutorialOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TutorialOverlay.swift; path = TaskSnap/Views/TutorialOverlay.swift; sourceTree = SOURCE_ROOT; };
+		67EF7536E5654DB4BFFB5E37 /* InteractiveTutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = InteractiveTutorialView.swift; path = TaskSnap/Views/InteractiveTutorialView.swift; sourceTree = SOURCE_ROOT; };
+		E00051C8A2B04B9A9624867A /* TutorialManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TutorialManager.swift; path = TaskSnap/Services/TutorialManager.swift; sourceTree = SOURCE_ROOT; };
 		AA000000000000000000B100 /* LaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreen.swift; sourceTree = "<group>"; };
+		5B3EEAC2B3D04A3383713F7F /* VideoSplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSplashScreen.swift; sourceTree = "<group>"; };
+		36DA28238CBD4D6E8A3AA4B8 /* PortraitVideoPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortraitVideoPlayer.swift; sourceTree = "<group>"; };
 		AA000000000000000000B101 /* AnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationView.swift; sourceTree = "<group>"; };
 		AA000000000000000000B102 /* AnimationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationSettingsView.swift; sourceTree = "<group>"; };
 		AA000000000000000000B103 /* PatternInsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternInsightsView.swift; sourceTree = "<group>"; };
@@ -205,6 +218,9 @@
 		CA34630DD2EF85BA478B64D5 /* daily_goal_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = daily_goal_complete.mp4; sourceTree = "<group>"; };
 		1454D723B7F17F5CC3E3B626 /* focus_start.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = focus_start.mp4; sourceTree = "<group>"; };
 		71498ACB99080E57996A94D7 /* organize_task_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = organize_task_complete.mp4; sourceTree = "<group>"; };
+		35A3841890C04A4FBA641BAF /* clean_task_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = clean_task_complete.mp4; sourceTree = "<group>"; };
+		906D40D17DE64DA59D48C67E /* health_task_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = health_task_complete.mp4; sourceTree = "<group>"; };
+		A890261A7F9D4A5D9661CE25 /* tasksnap_splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = tasksnap_splash.mp4; sourceTree = "<group>"; };
 		9F513B4D34126355C70375D4 /* streak_break.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = streak_break.mp4; sourceTree = "<group>"; };
 		922CAAAD1FD7FFF37898BD0B /* streak_grow.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = streak_grow.mp4; sourceTree = "<group>"; };
 		764C26E1BFB75BE945355357 /* task_complete.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = task_complete.mp4; sourceTree = "<group>"; };
@@ -333,6 +349,7 @@
 				7D98062C2F4AC2B800E89872 /* AppAnimation.swift */,
 				7D98062E2F4AC2BB00E89872 /* AnimationOverlayView.swift */,
 				7D9806302F4AC8BE00E89872 /* AnimationLog.swift */,
+				E00051C8A2B04B9A9624867A /* TutorialManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -369,6 +386,8 @@
 				AA1000000000000000000060 /* FocusTimerView.swift */,
 				AA000000000000000000B100 /* LaunchScreen.swift */,
 				AA000000000000000000B10B /* LoadingView.swift */,
+				36DA28238CBD4D6E8A3AA4B8 /* PortraitVideoPlayer.swift */,
+				5B3EEAC2B3D04A3383713F7F /* VideoSplashScreen.swift */,
 				AA1000000000000000000066 /* OnboardingView.swift */,
 				AA000000000000000000B103 /* PatternInsightsView.swift */,
 				AA000000000000000000B105 /* SharedSpacesListView.swift */,
@@ -412,6 +431,9 @@
 				CA34630DD2EF85BA478B64D5 /* daily_goal_complete.mp4 */,
 				1454D723B7F17F5CC3E3B626 /* focus_start.mp4 */,
 				71498ACB99080E57996A94D7 /* organize_task_complete.mp4 */,
+				35A3841890C04A4FBA641BAF /* clean_task_complete.mp4 */,
+				906D40D17DE64DA59D48C67E /* health_task_complete.mp4 */,
+				A890261A7F9D4A5D9661CE25 /* tasksnap_splash.mp4 */,
 				9F513B4D34126355C70375D4 /* streak_break.mp4 */,
 				922CAAAD1FD7FFF37898BD0B /* streak_grow.mp4 */,
 				764C26E1BFB75BE945355357 /* task_complete.mp4 */,
@@ -505,6 +527,9 @@
 				AE5D8023987FFB982C3A9C1D /* daily_goal_complete.mp4 in Resources */,
 				B11D0860AA34FE4177C09DDE /* focus_start.mp4 in Resources */,
 				53777F4195D6AD48C6A4AD48 /* organize_task_complete.mp4 in Resources */,
+				98B1266B87B741D087324C8C /* clean_task_complete.mp4 in Resources */,
+				E1B527B320C24794B1F550AD /* health_task_complete.mp4 in Resources */,
+				4C05FEAAA9B8457985A6422E /* tasksnap_splash.mp4 in Resources */,
 				4C5968ADC6FB807B70F43288 /* streak_break.mp4 in Resources */,
 				5E8A1E38F16DA1F4F22B5411 /* streak_grow.mp4 in Resources */,
 				E72667BA41ECF750EDD4D0E5 /* task_complete.mp4 in Resources */,
@@ -548,6 +573,9 @@ AA0000000000000000000015 /* Assets.xcassets in Resources */,
 				7D98062F2F4AC2BB00E89872 /* AnimationOverlayView.swift in Sources */,
 				AA0000000000000000000065 /* OnboardingView.swift in Sources */,
 				7D9806312F4AC8BE00E89872 /* AnimationLog.swift in Sources */,
+				E10689C61BD34D0E816CB042 /* TutorialManager.swift in Sources */,
+				EF824473B7C0469AA62172B4 /* TutorialOverlay.swift in Sources */,
+				622DC9AB95EE4CB99B937EE7 /* InteractiveTutorialView.swift in Sources */,
 				AA0000000000000000000063 /* DoneTodayGalleryView.swift in Sources */,
 				AA000000000000000000000F /* AchievementView.swift in Sources */,
 				AA0000000000000000000010 /* StreakView.swift in Sources */,
@@ -558,6 +586,8 @@ AA0000000000000000000015 /* Assets.xcassets in Resources */,
 				AA0000000000000000000013 /* Extensions.swift in Sources */,
 				AA0000000000000000000014 /* Haptics.swift in Sources */,
 				AA000000000000000000B000 /* LaunchScreen.swift in Sources */,
+				C8A54AA1707C4AA9B94EB540 /* VideoSplashScreen.swift in Sources */,
+				BB27F5EAEE78434AB84DCD0B /* PortraitVideoPlayer.swift in Sources */,
 				AA000000000000000000B001 /* AnimationView.swift in Sources */,
 				AA000000000000000000B002 /* AnimationSettingsView.swift in Sources */,
 				AA000000000000000000B003 /* PatternInsightsView.swift in Sources */,

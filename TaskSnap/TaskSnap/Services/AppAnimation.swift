@@ -10,6 +10,9 @@ public enum AppAnimation: Equatable, Hashable {
     case focusStart
     case dailyGoalComplete
     case organizeTaskComplete
+    case cleanTaskComplete
+    case healthTaskComplete
+    case splash
 
     public struct HapticMoment: Equatable, Hashable {
         public let time: TimeInterval
@@ -39,6 +42,12 @@ public enum AppAnimation: Equatable, Hashable {
             return "daily_goal_complete"
         case .organizeTaskComplete:
             return "organize_task_complete"
+        case .cleanTaskComplete:
+            return "clean_task_complete"
+        case .healthTaskComplete:
+            return "health_task_complete"
+        case .splash:
+            return "tasksnap_splash"
         }
     }
 
@@ -46,35 +55,25 @@ public enum AppAnimation: Equatable, Hashable {
         switch self {
         case .captureSuccess, .taskComplete, .streakGrow, .streakBreak, .badgeUnlock, .focusStart:
             return 4.0
-        case .dailyGoalComplete, .organizeTaskComplete:
+        case .dailyGoalComplete, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete:
             return 8.0
+        case .splash:
+            return 3.0
         }
     }
 
     public var allowsSkip: Bool {
         switch self {
-        case .captureSuccess:
+        case .captureSuccess, .streakGrow, .streakBreak, .badgeUnlock, .focusStart, .dailyGoalComplete, .splash:
             return true
-        case .taskComplete:
+        case .taskComplete, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete:
             return false
-        case .streakGrow:
-            return true
-        case .streakBreak:
-            return true
-        case .badgeUnlock:
-            return true
-        case .focusStart:
-            return true
-        case .dailyGoalComplete:
-            return true
-        case .organizeTaskComplete:
-            return true
         }
     }
 
     public var autoDismiss: Bool {
         switch self {
-        case .captureSuccess, .taskComplete, .focusStart, .organizeTaskComplete:
+        case .captureSuccess, .taskComplete, .focusStart, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete, .splash:
             return true
         case .streakGrow, .streakBreak, .badgeUnlock, .dailyGoalComplete:
             return false
@@ -114,12 +113,16 @@ public enum AppAnimation: Equatable, Hashable {
                 HapticMoment(time: 5.0, style: .heavy),
                 HapticMoment(time: 7.0, style: .heavy)
             ]
-        case .organizeTaskComplete:
+        case .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete:
             return [
                 HapticMoment(time: 1.0, style: .light),
                 HapticMoment(time: 3.0, style: .light),
                 HapticMoment(time: 5.0, style: .light),
                 HapticMoment(time: 7.0, style: .light)
+            ]
+        case .splash:
+            return [
+                HapticMoment(time: 0.5, style: .light)
             ]
         }
     }

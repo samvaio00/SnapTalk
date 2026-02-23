@@ -7,6 +7,7 @@ struct OnboardingView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var currentPage = 0
     @State private var showPermissionRequest = false
+    @State private var showTutorial = false
     @StateObject private var accessibilitySettings = AccessibilitySettings.shared
     
     let totalPages = 5
@@ -96,13 +97,24 @@ struct OnboardingView: View {
         }
         .alert("Enable Notifications?", isPresented: $showPermissionRequest) {
             Button("Not Now", role: .cancel) {
-                completeOnboarding()
+                showTutorialOption()
             }
             Button("Enable") {
                 requestNotificationPermission()
             }
         } message: {
             Text("TaskSnap can remind you of overdue tasks and help maintain your streak. Would you like to enable notifications?")
+        }
+        .alert("Quick Tutorial?", isPresented: $showTutorial) {
+            Button("Skip for Now", role: .cancel) {
+                TutorialManager.shared.skipTutorial()
+                completeOnboarding()
+            }
+            Button("Start Tutorial") {
+                showInteractiveTutorial()
+            }
+        } message: {
+            Text("Would you like a quick step-by-step tutorial on how to create, manage, and complete tasks? You can always access it later from Settings.")
         }
     }
     
@@ -118,7 +130,25 @@ struct OnboardingView: View {
     
     private func requestNotificationPermission() {
         NotificationManager.shared.requestAuthorization { granted in
+            showTutorialOption()
+        }
+    }
+    
+    private func showTutorialOption() {
+        // Only show tutorial option if user hasn't completed or skipped it
+        if TutorialManager.shared.shouldShowTutorial {
+            showTutorial = true
+        } else {
             completeOnboarding()
+        }
+    }
+    
+    private func showInteractiveTutorial() {
+        // Complete onboarding first so the main UI appears behind the tutorial
+        hasCompletedOnboarding = true
+        // Start the tutorial
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            TutorialManager.shared.startTutorial()
         }
     }
     

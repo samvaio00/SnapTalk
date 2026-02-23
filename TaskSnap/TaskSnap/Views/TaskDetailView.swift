@@ -93,9 +93,13 @@ struct TaskDetailView: View {
                     isPickingBeforeImage = false
                     showingPhotoLibrary = true
                 }
+                Button("Complete without Photo") {
+                    // Complete without adding an after photo
+                    completeTask()
+                }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Take an after photo to celebrate your accomplishment!")
+                Text("Take an after photo to celebrate your accomplishment, or complete without one.")
             }
             .confirmationDialog("Add Before Photo", isPresented: $showingBeforeImageOptions, titleVisibility: .visible) {
                 Button("Take Photo") {

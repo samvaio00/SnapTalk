@@ -7,7 +7,9 @@ private func animDebugLog(_ message: String) {
     AnimationLog.shared.add(line)
 }
 
-enum TaskSnapAnimation: String, CaseIterable {
+enum TaskSnapAnimation: String, CaseIterable, Identifiable {
+    var id: String { rawValue }
+    
     case captureSuccess = "capture_success"
     case taskComplete = "task_complete"
     case streakGrow = "streak_grow"
@@ -16,13 +18,18 @@ enum TaskSnapAnimation: String, CaseIterable {
     case focusStart = "focus_start"
     case dailyGoalComplete = "daily_goal_complete"
     case organizeTaskComplete = "organize_task_complete"
+    case cleanTaskComplete = "clean_task_complete"
+    case healthTaskComplete = "health_task_complete"
+    case splash = "tasksnap_splash"
     
     var filename: String { "\(rawValue).mp4" }
     
     var duration: Double {
         switch self {
-        case .dailyGoalComplete, .organizeTaskComplete:
+        case .dailyGoalComplete, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete:
             return 8.0
+        case .splash:
+            return 3.0
         default:
             return 4.0
         }
@@ -34,7 +41,7 @@ enum TaskSnapAnimation: String, CaseIterable {
             return .heavy
         case .captureSuccess, .streakGrow:
             return .medium
-        case .focusStart, .streakBreak, .organizeTaskComplete:
+        case .focusStart, .streakBreak, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete, .splash:
             return .light
         }
     }
@@ -43,20 +50,22 @@ enum TaskSnapAnimation: String, CaseIterable {
         switch self {
         case .captureSuccess:
             return 0.5
-        case .taskComplete, .badgeUnlock, .focusStart, .organizeTaskComplete:
+        case .taskComplete, .badgeUnlock, .focusStart, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete:
             return 1.5
         case .streakGrow, .streakBreak:
             return 2.5
         case .dailyGoalComplete:
             return 1.0
+        case .splash:
+            return 0.0
         }
     }
     
     var canSkip: Bool {
         switch self {
-        case .taskComplete, .dailyGoalComplete, .organizeTaskComplete:
+        case .taskComplete, .dailyGoalComplete, .organizeTaskComplete, .cleanTaskComplete, .healthTaskComplete:
             return false
-        default:
+        case .splash, .captureSuccess, .streakGrow, .streakBreak, .badgeUnlock, .focusStart:
             return true
         }
     }
@@ -88,11 +97,8 @@ struct AnimationView: View {
                     onComplete()
                 }
             } else if let player = player {
-                // Standard video player - respects device orientation
-                VideoPlayer(player: player)
-                    .disabled(true)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black)
+                // Portrait video player - fills screen
+                PortraitVideoView(player: player)
             } else if isLoading {
                 // Loading indicator while video prepares
                 VStack(spacing: 20) {
@@ -127,6 +133,7 @@ struct AnimationView: View {
             }
         }
         .onAppear {
+            animDebugLog("AnimationView onAppear for \(animation.rawValue)")
             if reduceMotion {
                 animDebugLog("Reduced Motion active: showing fallback for \(animation.rawValue)")
             }
@@ -135,6 +142,7 @@ struct AnimationView: View {
             }
         }
         .onDisappear {
+            animDebugLog("AnimationView onDisappear")
             player?.pause()
             player = nil
         }
@@ -150,6 +158,9 @@ struct AnimationView: View {
         case .focusStart: return "Focus Mode"
         case .dailyGoalComplete: return "Daily Goal Complete!"
         case .organizeTaskComplete: return "Organized!"
+        case .cleanTaskComplete: return "Cleaned Up!"
+        case .healthTaskComplete: return "Health Win!"
+        case .splash: return "TaskSnap"
         }
     }
     
@@ -183,6 +194,9 @@ struct AnimationView: View {
         case .badgeUnlock: return "star.fill"
         case .focusStart: return "brain.head.profile"
         case .dailyGoalComplete: return "trophy.fill"
+        case .cleanTaskComplete: return "sparkles.fill"
+        case .healthTaskComplete: return "heart.fill"
+        case .splash: return "camera.viewfinder"
         }
     }
     
@@ -195,6 +209,9 @@ struct AnimationView: View {
         case .badgeUnlock: return .yellow
         case .focusStart: return .cyan
         case .dailyGoalComplete: return .yellow
+        case .cleanTaskComplete: return .cyan
+        case .healthTaskComplete: return .red
+        case .splash: return .cyan
         }
     }
     
@@ -231,24 +248,45 @@ struct AnimationView: View {
             return
         }
         
-        // Pre-load the asset to minimize blank screen
+        // Pre-load the asset asynchronously
         let asset = AVAsset(url: url)
+        
+        asset.loadValuesAsynchronously(forKeys: ["playable", "tracks", "duration"]) {
+            DispatchQueue.main.async {
+                var error: NSError?
+                let status = asset.statusOfValue(forKey: "playable", error: &error)
+                
+                guard status == .loaded else {
+                    animDebugLog("Asset not playable: \(error?.localizedDescription ?? "unknown error")")
+                    self.useProgrammaticFallback = true
+                    self.isLoading = false
+                    self.triggerHaptic()
+                    return
+                }
+                
+                self.setupAndPlay(asset: asset, intensity: intensity)
+            }
+        }
+    }
+    
+    private func setupAndPlay(asset: AVAsset, intensity: String) {
         let playerItem = AVPlayerItem(asset: asset)
         let newPlayer = AVPlayer(playerItem: playerItem)
         
         // Observe when item is ready to play
         let observation = playerItem.observe(\.status, options: [.new]) { item, _ in
-            if item.status == .readyToPlay {
-                animDebugLog("Video ready to play")
-                DispatchQueue.main.async {
+            DispatchQueue.main.async {
+                switch item.status {
+                case .readyToPlay:
+                    animDebugLog("Video ready to play")
                     self.isLoading = false
-                }
-            } else if item.status == .failed {
-                animDebugLog("Video failed to load")
-                DispatchQueue.main.async {
+                case .failed:
+                    animDebugLog("Video failed to load: \(item.error?.localizedDescription ?? "unknown")")
                     self.useProgrammaticFallback = true
                     self.isLoading = false
                     self.triggerHaptic()
+                default:
+                    break
                 }
             }
         }
@@ -265,7 +303,7 @@ struct AnimationView: View {
             self.onComplete()
         }
         
-        // Set player and start playing
+        // Set player
         self.player = newPlayer
         
         // Check for reduced speed setting
@@ -280,10 +318,12 @@ struct AnimationView: View {
             self.triggerHaptic()
         }
         
-        // Start playback
-        animDebugLog("Starting playback: \(url.lastPathComponent)")
-        newPlayer.play()
-        isPlaying = true
+        // Start playback after a short delay to ensure view is ready
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            animDebugLog("Starting playback")
+            newPlayer.play()
+            self.isPlaying = true
+        }
     }
     
     private func useProgrammaticAnimation() {
@@ -376,6 +416,9 @@ struct ProgrammaticAnimationView: View {
         case .focusStart: return "Focus Mode"
         case .dailyGoalComplete: return "Daily Goal Complete!"
         case .organizeTaskComplete: return "Organized!"
+        case .cleanTaskComplete: return "Cleaned Up!"
+        case .healthTaskComplete: return "Health Win!"
+        case .splash: return "TaskSnap"
         }
     }
     
@@ -388,6 +431,9 @@ struct ProgrammaticAnimationView: View {
         case .badgeUnlock: return "star.fill"
         case .focusStart: return "brain.head.profile"
         case .dailyGoalComplete: return "trophy.fill"
+        case .cleanTaskComplete: return "sparkles.fill"
+        case .healthTaskComplete: return "heart.fill"
+        case .splash: return "camera.viewfinder"
         }
     }
     
@@ -400,6 +446,9 @@ struct ProgrammaticAnimationView: View {
         case .badgeUnlock: return .yellow
         case .focusStart: return .cyan
         case .dailyGoalComplete: return .yellow
+        case .cleanTaskComplete: return .cyan
+        case .healthTaskComplete: return .red
+        case .splash: return .cyan
         }
     }
     
@@ -459,20 +508,15 @@ struct AnimationOverlay: ViewModifier {
     
     func body(content: Content) -> some View {
         content
-            .fullScreenCover(isPresented: $manager.isShowingAnimation) {
-                if let animation = manager.currentAnimation {
-                    AnimationView(animation: animation) {
-                        manager.onAnimationComplete()
-                    }
-                    .ignoresSafeArea()
-                    .onAppear { animDebugLog("FullScreenCover presenting animation: \(animation.rawValue)") }
-                } else {
-                    Color.clear
-                        .ignoresSafeArea()
+            .fullScreenCover(item: $manager.currentAnimation) { animation in
+                AnimationView(animation: animation) {
+                    manager.onAnimationComplete()
                 }
+                .ignoresSafeArea()
+                .onAppear { animDebugLog("FullScreenCover presenting animation: \(animation.rawValue)") }
             }
-            .onChange(of: manager.isShowingAnimation) { oldValue, newValue in
-                animDebugLog("isShowingAnimation changed: \(oldValue) -> \(newValue)")
+            .onChange(of: manager.currentAnimation) { oldValue, newValue in
+                animDebugLog("currentAnimation changed from \(oldValue?.rawValue ?? "nil") to \(newValue?.rawValue ?? "nil")")
             }
     }
 }

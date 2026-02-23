@@ -6,6 +6,8 @@ struct AnimationSettingsView: View {
     @AppStorage("hapticIntensity") private var hapticIntensity = "strong"
     @Environment(\.dismiss) private var dismiss
     @State private var showShare = false
+    @State private var testAnimation: TaskSnapAnimation?
+    @State private var showTestAnimation = false
     
     var body: some View {
         List {
@@ -91,14 +93,16 @@ struct AnimationSettingsView: View {
                         .captureSuccess,
                         .taskComplete,
                         .organizeTaskComplete,
+                        .cleanTaskComplete,
+                        .healthTaskComplete,
                         .streakGrow,
                         .streakBreak,
                         .badgeUnlock,
                         .focusStart,
                         .dailyGoalComplete
                     ]
-                    let randomAnimation = allAnimations.randomElement()!
-                    AnimationManager.shared.play(randomAnimation)
+                    testAnimation = allAnimations.randomElement()!
+                    showTestAnimation = true
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
                 .foregroundColor(.accentColor)
@@ -122,6 +126,13 @@ struct AnimationSettingsView: View {
         }
         .navigationTitle("Animation Settings")
         .navigationBarTitleDisplayMode(.inline)
+        .fullScreenCover(item: $testAnimation) { animation in
+            AnimationView(animation: animation) {
+                showTestAnimation = false
+                testAnimation = nil
+            }
+            .ignoresSafeArea()
+        }
     }
     
     private func testHaptic(_ intensity: HapticIntensity) {
